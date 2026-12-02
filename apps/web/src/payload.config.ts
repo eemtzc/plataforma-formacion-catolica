@@ -4,6 +4,7 @@ import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
+import { payloadTotp } from 'payload-totp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
@@ -34,5 +35,13 @@ export default buildConfig({
     },
   }),
   sharp,
-  plugins: [],
+  // Must stay last: it wraps the access of every collection added before it.
+  plugins: [
+    payloadTotp({
+      collection: 'users',
+      forceSetup: true,
+      totp: { issuer: 'Hagamos Oracion' },
+      disabled: process.env.TOTP_DISABLED === 'true',
+    }),
+  ],
 })

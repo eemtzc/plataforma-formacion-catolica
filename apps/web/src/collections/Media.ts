@@ -5,6 +5,7 @@ export const Media: CollectionConfig = {
   access: {
     read: () => true,
   },
+  custom: { totp: { disableAccessWrapper: { read: true } } },
   fields: [
     {
       name: 'alt',

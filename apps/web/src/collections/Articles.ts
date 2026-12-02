@@ -1,3 +1,4 @@
+import { totpAccess } from 'payload-totp'
 import type { CollectionConfig } from 'payload'
 import { APIError } from 'payload'
 
@@ -42,11 +43,14 @@ export const Articles: CollectionConfig = {
   versions: { maxPerDoc: 0 }, // keep every version (restore must never lose history)
   access: {
     // Public reads only PUBLISHED; staff read everything.
-    read: ({ req }) => (req.user ? true : { status: { equals: 'PUBLISHED' } }),
+    read: (args) =>
+      args.req.user ? totpAccess(() => true)(args) : { status: { equals: 'PUBLISHED' } },
     create: ({ req }) => Boolean(req.user),
     update: ({ req }) => Boolean(req.user),
     delete: ({ req }) => req.user?.role === 'admin',
   },
+  // Public reads must bypass the TOTP wrapper; the staff branch above still goes through totpAccess.
+  custom: { totp: { disableAccessWrapper: { read: true } } },
   hooks: {
     beforeChange: [
       ({ data, originalDoc, req, operation }) => {
