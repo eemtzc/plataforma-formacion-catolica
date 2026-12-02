@@ -27,6 +27,8 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
+    // Production schema comes from migrations. DB_PUSH=true is only for throwaway spikes.
+    push: process.env.DB_PUSH === 'true',
     pool: {
       connectionString: process.env.DATABASE_URL || '',
     },
