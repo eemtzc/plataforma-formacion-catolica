@@ -38,11 +38,11 @@ describe('2FA enforcement (payload-totp, forceSetup)', () => {
         overrideAccess: false,
         data: { title: 'x', slug: 'x', doctrinalClassification: 'DOCTRINE' },
       }),
-    ).rejects.toThrow(/not allowed/i)
+    ).rejects.toMatchObject({ status: 403 })
 
     await expect(
       payload.find({ collection: 'articles', user: admin, overrideAccess: false }),
-    ).rejects.toThrow(/not allowed/i)
+    ).rejects.toMatchObject({ status: 403 })
   })
 
   it('anonymous visitors still read PUBLISHED articles only', async () => {

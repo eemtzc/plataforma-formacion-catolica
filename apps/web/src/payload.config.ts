@@ -5,6 +5,8 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 import { payloadTotp } from 'payload-totp'
+import { es } from '@payloadcms/translations/languages/es'
+import { en } from '@payloadcms/translations/languages/en'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
@@ -23,6 +25,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
+  // Panel language follows the browser; Spanish is the fallback. Independent of content locales.
+  i18n: { supportedLanguages: { es, en }, fallbackLanguage: 'es' },
   collections: [Users, Media, Articles],
   localization: { locales: ['es', 'en'], defaultLocale: 'es', fallback: false },
   editor: lexicalEditor(),
