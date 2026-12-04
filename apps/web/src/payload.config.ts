@@ -16,6 +16,9 @@ const dirname = path.dirname(filename)
 export default buildConfig({
   admin: {
     user: Users.slug,
+    components: {
+      logout: { Button: '/components/LogoutButton#default' },
+    },
     importMap: {
       baseDir: path.resolve(dirname),
     },
