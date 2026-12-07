@@ -156,7 +156,19 @@ export interface User {
  */
 export interface Media {
   id: number;
+  /**
+   * Describe la imagen para personas que no la ven (accesibilidad).
+   */
   alt: string;
+  /**
+   * Quién creó la imagen o de dónde se obtuvo. Sin fuente verificada no se publica.
+   */
+  credit: string;
+  /**
+   * Por ejemplo: dominio público, CC BY 4.0, o permiso del autor.
+   */
+  license: string;
+  sourceUrl?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -178,6 +190,10 @@ export interface Article {
   title: string;
   slug: string;
   summary?: string | null;
+  /**
+   * Elige una imagen de la sección Imágenes y archivos, o sube una nueva.
+   */
+  image?: (number | null) | Media;
   body?: string | null;
   status: 'DRAFT' | 'IN_REVIEW' | 'APPROVED' | 'PUBLISHED' | 'NEEDS_CORRECTION' | 'ARCHIVED';
   doctrinalClassification:
@@ -333,6 +349,9 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  credit?: T;
+  license?: T;
+  sourceUrl?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -353,6 +372,7 @@ export interface ArticlesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   summary?: T;
+  image?: T;
   body?: T;
   status?: T;
   doctrinalClassification?: T;

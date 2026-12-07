@@ -110,6 +110,13 @@ export const Articles: CollectionConfig = {
     { name: 'title', label: 'Título', type: 'text', required: true, localized: true },
     { name: 'slug', label: 'Dirección (slug)', type: 'text', required: true, localized: true, index: true },
     { name: 'summary', label: 'Resumen', type: 'textarea', localized: true },
+    {
+      name: 'image',
+      label: 'Imagen del artículo',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'Elige una imagen de la sección Imágenes y archivos, o sube una nueva.' },
+    },
     { name: 'body', label: 'Contenido (Markdown)', type: 'code', admin: { language: 'markdown' }, localized: true },
     {
       name: 'status',
