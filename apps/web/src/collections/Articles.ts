@@ -37,8 +37,33 @@ const CAN_SET: Record<(typeof STATUSES)[number], Role[]> = {
   ARCHIVED: ['admin', 'editor'],
 }
 
+export const STATUS_LABELS: Record<(typeof STATUSES)[number], string> = {
+  DRAFT: 'Borrador',
+  IN_REVIEW: 'En revisión',
+  APPROVED: 'Aprobado',
+  PUBLISHED: 'Publicado',
+  NEEDS_CORRECTION: 'Requiere corrección',
+  ARCHIVED: 'Archivado',
+}
+
+// Plain literal Spanish labels; the reviewer should confirm the wording.
+export const DOCTRINAL_LABELS: Record<(typeof DOCTRINAL)[number], string> = {
+  DOGMA: 'Dogma',
+  DOCTRINE: 'Doctrina',
+  ECCLESIASTICAL_DISCIPLINE: 'Disciplina eclesiástica',
+  MORAL_TEACHING: 'Enseñanza moral',
+  APOSTOLIC_TRADITION: 'Tradición apostólica',
+  DEVOTIONAL_TRADITION: 'Tradición devocional',
+  THEOLOGICAL_OPINION: 'Opinión teológica',
+  PUBLIC_REVELATION: 'Revelación pública',
+  PRIVATE_REVELATION: 'Revelación privada',
+  HISTORICAL_FACT: 'Hecho histórico',
+  THEOLOGICAL_INTERPRETATION: 'Interpretación teológica',
+}
+
 export const Articles: CollectionConfig = {
   slug: 'articles',
+  labels: { singular: 'Artículo', plural: 'Artículos' },
   admin: { useAsTitle: 'title' },
   versions: { maxPerDoc: 0 }, // keep every version (restore must never lose history)
   access: {
@@ -82,26 +107,29 @@ export const Articles: CollectionConfig = {
     ],
   },
   fields: [
-    { name: 'title', type: 'text', required: true, localized: true },
-    { name: 'slug', type: 'text', required: true, localized: true, index: true },
-    { name: 'summary', type: 'textarea', localized: true },
-    { name: 'body', type: 'code', admin: { language: 'markdown' }, localized: true },
+    { name: 'title', label: 'Título', type: 'text', required: true, localized: true },
+    { name: 'slug', label: 'Dirección (slug)', type: 'text', required: true, localized: true, index: true },
+    { name: 'summary', label: 'Resumen', type: 'textarea', localized: true },
+    { name: 'body', label: 'Contenido (Markdown)', type: 'code', admin: { language: 'markdown' }, localized: true },
     {
       name: 'status',
+      label: 'Estado',
       type: 'select',
       required: true,
       defaultValue: 'DRAFT',
-      options: STATUSES.map((s) => ({ label: s, value: s })),
+      options: STATUSES.map((s) => ({ label: STATUS_LABELS[s], value: s })),
       index: true,
     },
     {
       name: 'doctrinalClassification',
+      label: 'Clasificación doctrinal',
       type: 'select',
       required: true,
-      options: DOCTRINAL.map((s) => ({ label: s, value: s })),
+      options: DOCTRINAL.map((s) => ({ label: DOCTRINAL_LABELS[s], value: s })),
     },
     {
       name: 'formationLevel',
+      label: 'Nivel de formación',
       type: 'select',
       options: [
         { label: 'Introductorio', value: 'INTRO' },
@@ -111,24 +139,28 @@ export const Articles: CollectionConfig = {
     },
     {
       name: 'scriptureRefs',
+      label: 'Referencias bíblicas',
+      labels: { singular: 'Referencia', plural: 'Referencias' },
       type: 'array',
       fields: [
-        { name: 'book', type: 'text', required: true },
-        { name: 'chapter', type: 'number', required: true },
-        { name: 'verses', type: 'text' },
+        { name: 'book', label: 'Libro', type: 'text', required: true },
+        { name: 'chapter', label: 'Capítulo', type: 'number', required: true },
+        { name: 'verses', label: 'Versículos', type: 'text' },
       ],
     },
     {
       name: 'catechismRefs',
+      label: 'Referencias al Catecismo (CIC)',
+      labels: { singular: 'Referencia', plural: 'Referencias' },
       type: 'array',
       fields: [
-        { name: 'from', type: 'number', required: true },
-        { name: 'to', type: 'number' },
+        { name: 'from', label: 'Del párrafo', type: 'number', required: true },
+        { name: 'to', label: 'Al párrafo (opcional)', type: 'number' },
       ],
     },
-    { name: 'aiAssisted', type: 'checkbox', defaultValue: true },
-    { name: 'author', type: 'relationship', relationTo: 'users' },
-    { name: 'reviewer', type: 'relationship', relationTo: 'users' },
+    { name: 'aiAssisted', label: 'Redactado con ayuda de IA', type: 'checkbox', defaultValue: true },
+    { name: 'author', label: 'Autor', type: 'relationship', relationTo: 'users' },
+    { name: 'reviewer', label: 'Revisor doctrinal', type: 'relationship', relationTo: 'users' },
   ],
 }
 
