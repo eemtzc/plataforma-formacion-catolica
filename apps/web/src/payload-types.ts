@@ -228,6 +228,10 @@ export interface Article {
     | {
         from: number;
         to?: number | null;
+        /**
+         * Dirección del texto oficial del Catecismo para este número. Pégala completa.
+         */
+        officialUrl?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -398,6 +402,7 @@ export interface ArticlesSelect<T extends boolean = true> {
     | {
         from?: T;
         to?: T;
+        officialUrl?: T;
         id?: T;
       };
   aiAssisted?: T;

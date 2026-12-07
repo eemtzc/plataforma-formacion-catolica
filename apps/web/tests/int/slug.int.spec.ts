@@ -46,3 +46,22 @@ describe('slug generation on save', () => {
     expect(a.slug).toBe(`mi-direccion-${tag}`)
   })
 })
+
+describe('Catechism official link', () => {
+  const base = (officialUrl: string) => ({
+    title: `CIC ${tag}-${officialUrl.length}`,
+    doctrinalClassification: 'DOCTRINE',
+    catechismRefs: [{ from: 490, to: 493, officialUrl }],
+  })
+
+  it('accepts a full http(s) link', async () => {
+    const a = await payload.create({ collection: 'articles', data: base('https://example.org/cic/490') as any })
+    ids.push(String(a.id))
+    expect(a.catechismRefs?.[0]?.officialUrl).toBe('https://example.org/cic/490')
+  })
+
+  it('rejects text that is not a link, including javascript: URLs', async () => {
+    await expect(payload.create({ collection: 'articles', data: base('no es un enlace') as any })).rejects.toThrow()
+    await expect(payload.create({ collection: 'articles', data: base('javascript:alert(1)') as any })).rejects.toThrow()
+  })
+})

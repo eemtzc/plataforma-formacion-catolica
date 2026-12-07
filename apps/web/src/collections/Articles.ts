@@ -187,6 +187,14 @@ export const Articles: CollectionConfig = {
       fields: [
         { name: 'from', label: 'Del número', type: 'number', required: true },
         { name: 'to', label: 'Al número (opcional)', type: 'number' },
+        {
+          name: 'officialUrl',
+          label: 'Enlace al texto oficial (opcional)',
+          type: 'text',
+          validate: (v: string | null | undefined) =>
+            !v || /^https?:\/\/\S+$/.test(v) ? true : 'Escribe un enlace completo que empiece con http:// o https://',
+          admin: { description: 'Dirección del texto oficial del Catecismo para este número. Pégala completa.' },
+        },
       ],
     },
     { name: 'aiAssisted', label: 'Redactado con ayuda de IA', type: 'checkbox', defaultValue: true },
