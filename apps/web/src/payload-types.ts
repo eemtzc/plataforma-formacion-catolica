@@ -188,6 +188,13 @@ export interface Media {
 export interface Article {
   id: number;
   title: string;
+  /**
+   * Si está activo, la dirección se genera sola al guardar. Desactívalo para escribirla a mano.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * Parte del enlace del artículo, por ejemplo: que-es-un-dogma. Si la cambias después de publicar, el enlace anterior deja de funcionar.
+   */
   slug: string;
   summary?: string | null;
   /**
@@ -370,6 +377,7 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface ArticlesSelect<T extends boolean = true> {
   title?: T;
+  generateSlug?: T;
   slug?: T;
   summary?: T;
   image?: T;

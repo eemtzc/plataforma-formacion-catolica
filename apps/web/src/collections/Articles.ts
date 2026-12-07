@@ -1,6 +1,6 @@
 import { totpAccess } from 'payload-totp'
 import type { CollectionConfig } from 'payload'
-import { APIError } from 'payload'
+import { APIError, slugField } from 'payload'
 
 export const STATUSES = [
   'DRAFT',
@@ -24,6 +24,18 @@ export const DOCTRINAL = [
   'HISTORICAL_FACT',
   'THEOLOGICAL_INTERPRETATION',
 ] as const
+
+// "¿Qué es un dogma?" -> "que-es-un-dogma" (accents and ñ become plain letters)
+export function slugifyEs(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined
+  const slug = value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+  return slug || undefined
+}
 
 type Role = 'admin' | 'editor' | 'author' | 'reviewer'
 
@@ -108,7 +120,19 @@ export const Articles: CollectionConfig = {
   },
   fields: [
     { name: 'title', label: 'Título', type: 'text', required: true, localized: true },
-    { name: 'slug', label: 'Dirección (slug)', type: 'text', required: true, localized: true, index: true },
+    slugField({
+      localized: true,
+      slugify: ({ valueToSlugify }) => slugifyEs(valueToSlugify),
+      overrides: (row) => {
+        // fields[0] = checkbox "generate automatically", fields[1] = the slug text input
+        const [auto, slug] = row.fields as any[]
+        auto.label = 'Generar automáticamente desde el título'
+        auto.admin = { ...auto.admin, description: 'Si está activo, la dirección se genera sola al guardar. Desactívalo para escribirla a mano.' }
+        slug.label = 'Dirección (slug)'
+        slug.admin = { ...slug.admin, description: 'Parte del enlace del artículo, por ejemplo: que-es-un-dogma. Si la cambias después de publicar, el enlace anterior deja de funcionar.' }
+        return row
+      },
+    }),
     { name: 'summary', label: 'Resumen', type: 'textarea', localized: true },
     {
       name: 'image',
