@@ -90,10 +90,10 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('es' | 'en') | ('es' | 'en')[];
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | 'es' | 'es'[];
   globals: {};
   globalsSelect: {};
-  locale: 'es' | 'en';
+  locale: 'es';
   widgets: {
     collections: CollectionsWidget;
   };

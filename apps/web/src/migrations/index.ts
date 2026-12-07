@@ -1,5 +1,6 @@
 import * as migration_20261202_015224_initial from './20261202_015224_initial';
 import * as migration_20261202_214132_totp from './20261202_214132_totp';
+import * as migration_20261207_145815_solo_espanol from './20261207_145815_solo_espanol';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261202_214132_totp.up,
     down: migration_20261202_214132_totp.down,
-    name: '20261202_214132_totp'
+    name: '20261202_214132_totp',
+  },
+  {
+    up: migration_20261207_145815_solo_espanol.up,
+    down: migration_20261207_145815_solo_espanol.down,
+    name: '20261207_145815_solo_espanol'
   },
 ];

@@ -115,7 +115,8 @@ describe('editorial workflow (Payload spike)', () => {
     expect(after.totalDocs).toBeGreaterThan(before.totalDocs) // restore adds a version, never deletes
   })
 
-  it('stores ES and EN independently (bilingual, no silent fallback)', async () => {
+  // Skipped: English is off until Spanish is done (2026-12-07). Re-enable together with the `en` locale.
+  it.skip('stores ES and EN independently (bilingual, no silent fallback)', async () => {
     const admin = await mkUser('admin')
     const a = await payload.create({
       collection: 'articles', user: admin, overrideAccess: false, locale: 'es',
