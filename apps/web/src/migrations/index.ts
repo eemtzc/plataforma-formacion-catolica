@@ -4,6 +4,7 @@ import * as migration_20261207_145815_solo_espanol from './20261207_145815_solo_
 import * as migration_20261207_151415_imagen_articulo from './20261207_151415_imagen_articulo';
 import * as migration_20261207_151838_slug_auto from './20261207_151838_slug_auto';
 import * as migration_20261207_153705_cic_enlace from './20261207_153705_cic_enlace';
+import * as migration_20261207_162827_libros_biblia from './20261207_162827_libros_biblia';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261207_153705_cic_enlace.up,
     down: migration_20261207_153705_cic_enlace.down,
-    name: '20261207_153705_cic_enlace'
+    name: '20261207_153705_cic_enlace',
+  },
+  {
+    up: migration_20261207_162827_libros_biblia.up,
+    down: migration_20261207_162827_libros_biblia.down,
+    name: '20261207_162827_libros_biblia'
   },
 ];

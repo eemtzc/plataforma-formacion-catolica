@@ -1,4 +1,5 @@
 import { totpAccess } from 'payload-totp'
+import { BIBLE_BOOKS } from '../lib/bibleBooks'
 import type { CollectionConfig } from 'payload'
 import { APIError, slugField } from 'payload'
 
@@ -174,7 +175,13 @@ export const Articles: CollectionConfig = {
       labels: { singular: 'Referencia', plural: 'Referencias' },
       type: 'array',
       fields: [
-        { name: 'book', label: 'Libro', type: 'text', required: true },
+        {
+          name: 'book',
+          label: 'Libro',
+          type: 'select',
+          required: true,
+          options: BIBLE_BOOKS.map((b) => ({ label: b.name, value: b.code })),
+        },
         { name: 'chapter', label: 'Capítulo', type: 'number', required: true },
         { name: 'verses', label: 'Versículos', type: 'text' },
       ],

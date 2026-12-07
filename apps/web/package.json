@@ -16,7 +16,7 @@
     "test": "pnpm run test:int && pnpm run test:e2e",
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
     "test:int": "pnpm run test:int:logic && pnpm run test:int:totp",
-    "test:int:logic": "cross-env NODE_OPTIONS=--no-deprecation TOTP_DISABLED=true vitest run --config ./vitest.config.mts tests/int/editorial tests/int/api tests/int/slug",
+    "test:int:logic": "cross-env NODE_OPTIONS=--no-deprecation TOTP_DISABLED=true vitest run --config ./vitest.config.mts tests/int/editorial tests/int/api tests/int/slug tests/int/bible-books",
     "test:int:totp": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts tests/int/totp"
   },
   "dependencies": {
