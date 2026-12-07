@@ -185,8 +185,8 @@ export const Articles: CollectionConfig = {
       labels: { singular: 'Referencia', plural: 'Referencias' },
       type: 'array',
       fields: [
-        { name: 'from', label: 'Del párrafo', type: 'number', required: true },
-        { name: 'to', label: 'Al párrafo (opcional)', type: 'number' },
+        { name: 'from', label: 'Del número', type: 'number', required: true },
+        { name: 'to', label: 'Al número (opcional)', type: 'number' },
       ],
     },
     { name: 'aiAssisted', label: 'Redactado con ayuda de IA', type: 'checkbox', defaultValue: true },
