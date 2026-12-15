@@ -16,7 +16,7 @@ export function LiturgicalSection({ today }: { today: string }) {
 
   return (
     <section id="liturgia" aria-labelledby="liturgia-titulo" className="bg-marian text-ivory">
-      <div className="mx-auto grid max-w-6xl px-4 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="mx-auto grid max-w-6xl px-4 pt-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {/* Faceta del color litúrgico */}
         <div className="relative isolate flex min-h-[19rem] items-end overflow-hidden p-8 md:p-10" style={{ background: fill.bg, color: fill.fg }}>
           <FacetPattern className="absolute inset-0 -z-10 h-full w-full" />
@@ -60,7 +60,7 @@ export function LiturgicalSection({ today }: { today: string }) {
 
       {/* El año completo */}
       <div>
-        <div className="mx-auto max-w-6xl px-4 pb-10 pt-12">
+        <div className="mx-auto max-w-6xl px-4 pb-10 pt-20">
           <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="font-display text-3xl font-bold">El año litúrgico {yearLabel}</h3>
             <p className="text-sm text-ivory/75">Se calcula automáticamente. Aún no incluye fiestas de santos.</p>
