@@ -1,17 +1,21 @@
 import { RosetteMark } from './Rosette'
 
+/** Pie fijo: siempre visible en la parte baja de la ventana. El espaciador evita que tape el final del contenido. */
 export function SiteFooter() {
   return (
-    <footer className="border-t-2 border-gold bg-ink text-ivory">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-3">
-          <RosetteMark className="h-8 w-8" />
-          <span className="font-display text-xl font-bold">Hagamos Oración</span>
+    <>
+      <div aria-hidden="true" className="h-24 sm:h-16" />
+      <footer className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-gold bg-ink text-ivory">
+        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2">
+          <RosetteMark className="hidden h-7 w-7 shrink-0 sm:block" />
+          <p className="text-xs leading-snug text-ivory/85 sm:text-sm">
+            <strong className="font-display text-base text-ivory">Hagamos Oración</strong>
+            <span className="mx-2 hidden text-gold sm:inline" aria-hidden="true">◆</span>
+            <br className="sm:hidden" />
+            Sitio de formación e información; no es un documento oficial de la Iglesia ni sustituye la guía de un sacerdote. Los horarios los confirma cada parroquia.
+          </p>
         </div>
-        <p className="max-w-xl text-sm text-ivory/80">
-          Sitio de formación e información. No es un documento oficial de la Iglesia ni sustituye la guía de un sacerdote. Los horarios los confirma cada parroquia.
-        </p>
-      </div>
-    </footer>
+      </footer>
+    </>
   )
 }
