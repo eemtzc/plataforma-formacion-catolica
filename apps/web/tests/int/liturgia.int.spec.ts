@@ -47,7 +47,7 @@ describe('Adviento 2026 (el caso de hoy)', () => {
     expect(d.week).toBe(3)
     expect(d.title).toBe('Martes de la 3.ª semana de Adviento')
     expect(d.sundayCycle).toBe('B')
-    expect(d.ferialCycle).toBe('II') // 2026 es par
+    expect(d.ferialCycle).toBe('I') // año litúrgico 2026-27: sus ferias ordinarias caen en 2027 (impar)
     expect(d.ferialApplies).toBe(false) // el ciclo ferial rige el Tiempo Ordinario
   })
   it('4.º domingo: morado; 1.º y 2.º también', () => {
@@ -84,9 +84,11 @@ describe('otros tiempos', () => {
     expect(dayInfo('2026-05-31')).toMatchObject({ special: 'Santísima Trinidad', color: 'WHITE' })
     expect(dayInfo('2026-11-22')).toMatchObject({ week: 34, color: 'WHITE' })
   })
-  it('ferial I/II sigue la paridad del año civil y solo aplica en Tiempo Ordinario', () => {
+  it('ferial I/II: por año litúrgico (año civil en que termina) y solo aplica en Tiempo Ordinario', () => {
     expect(dayInfo('2027-02-01')).toMatchObject({ ferialCycle: 'I', ferialApplies: true })
     expect(dayInfo('2026-02-02')).toMatchObject({ ferialCycle: 'II', ferialApplies: true })
+    expect(dayInfo('2026-11-20')).toMatchObject({ ferialCycle: 'II', ferialApplies: true }) // ferias de noviembre 2026
+    expect(dayInfo('2026-11-30')).toMatchObject({ ferialCycle: 'I', ferialApplies: false }) // ya Adviento 2026
   })
 })
 

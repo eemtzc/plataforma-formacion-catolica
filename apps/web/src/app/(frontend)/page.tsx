@@ -1,59 +1,68 @@
-import { headers as getHeaders } from 'next/headers.js'
-import Image from 'next/image'
 import { getPayload } from 'payload'
 import React from 'react'
-import { fileURLToPath } from 'url'
 
 import config from '@/payload.config'
-import './styles.css'
+import { getActiveBanners } from '@/lib/banners'
+import { todayInElPaso } from '@/lib/liturgia'
+import { Carousel, type Slide } from '@/components/site/Carousel'
+import { FinderDemo } from '@/components/site/FinderDemo'
+import { SiteFooter } from '@/components/site/Footer'
+import { SiteHeader } from '@/components/site/Header'
+import { LiturgicalSection } from '@/components/site/LiturgicalSection'
 
-export default async function HomePage() {
-  const headers = await getHeaders()
-  const payloadConfig = await config
-  const payload = await getPayload({ config: payloadConfig })
-  const { user } = await payload.auth({ headers })
+// La fecha cambia cada día: nunca se genera una sola vez.
+export const dynamic = 'force-dynamic'
 
-  const fileURL = `vscode://file/${fileURLToPath(import.meta.url)}`
+type Props = { searchParams: Promise<{ fecha?: string }> }
+
+export default async function HomePage({ searchParams }: Props) {
+  const { fecha } = await searchParams
+  // Solo en desarrollo: ?fecha=2026-12-13 permite ver cómo luce otro día (por ejemplo un domingo rosa).
+  const preview = process.env.NODE_ENV !== 'production' && fecha && /^\d{4}-\d{2}-\d{2}$/.test(fecha) ? fecha : null
+  const today = preview ?? todayInElPaso()
+  const todayDow = new Date(`${today}T00:00:00Z`).getUTCDay()
+
+  const payload = await getPayload({ config: await config })
+  const banners = await getActiveBanners(payload, today)
+  const slides: Slide[] = banners.map((b) => ({
+    id: b.id,
+    title: b.title,
+    src: b.image.url ?? '',
+    alt: b.image.alt,
+    link: b.link,
+  }))
 
   return (
-    <div className="home">
-      <div className="content">
-        <picture>
-          <source srcSet="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-favicon.svg" />
-          <Image
-            alt="Payload Logo"
-            height={65}
-            src="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-favicon.svg"
-            width={65}
-          />
-        </picture>
-        {!user && <h1>Welcome to your new project.</h1>}
-        {user && <h1>Welcome back, {user.email}</h1>}
-        <div className="links">
-          <a
-            className="admin"
-            href={payloadConfig.routes.admin}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Go to admin panel
-          </a>
-          <a
-            className="docs"
-            href="https://payloadcms.com/docs"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Documentation
-          </a>
-        </div>
-      </div>
-      <div className="footer">
-        <p>Update this page by editing</p>
-        <a className="codeLink" href={fileURL}>
-          <code>app/(frontend)/page.tsx</code>
-        </a>
-      </div>
-    </div>
+    <>
+      <p className="bg-gold-bright px-4 py-1.5 text-center text-sm font-semibold text-ink">
+        {preview ? `Vista de prueba para el ${preview}. ` : ''}Contenido de formación; no es documento oficial de la Iglesia.
+      </p>
+      <SiteHeader />
+      <main>
+        {slides.length > 0 && (
+          <section className="relative isolate overflow-hidden bg-ink py-8 md:py-12">
+            <div className="mx-auto max-w-6xl px-4">
+              <Carousel slides={slides} />
+            </div>
+          </section>
+        )}
+
+        <LiturgicalSection today={today} />
+
+        <section id="parroquias" aria-labelledby="parroquias-titulo" className="bg-ivory py-14">
+          <div className="mx-auto max-w-6xl px-4">
+            <p className="eyebrow text-gold-text">Diócesis de El Paso</p>
+            <h2 id="parroquias-titulo" className="font-display text-5xl font-bold text-marian md:text-6xl">
+              Encuentra tu parroquia
+            </h2>
+            <p className="mt-3 max-w-2xl text-lg text-charcoal/85">Busca por lo que necesitas, por el día y por el idioma, o escribe el nombre de tu parroquia, iglesia o misión.</p>
+            <div className="mt-10">
+              <FinderDemo todayDow={todayDow} />
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   )
 }

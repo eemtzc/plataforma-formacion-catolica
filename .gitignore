@@ -8,3 +8,6 @@ node_modules/
 dist/
 build/
 coverage/
+
+# Copias locales del build
+.next.*/

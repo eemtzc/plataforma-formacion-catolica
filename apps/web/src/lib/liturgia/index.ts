@@ -173,7 +173,11 @@ export interface LiturgicalDay {
   title: string
   liturgicalYear: number
   sundayCycle: SundayCycle
-  /** Año del ciclo ferial bienal según la paridad del año civil (impar = I, par = II). */
+  /**
+   * Ciclo ferial bienal del año litúrgico en curso: Año I si el año civil en que termina es impar, II si es par.
+   * (Adviento 2026 pertenece al año litúrgico 2026-2027, cuyas ferias del Tiempo Ordinario caen en 2027: Año I.)
+   * Criterio por validar contra la fuente oficial antes de publicar.
+   */
   ferialCycle: FerialCycle
   /** El ciclo ferial solo rige las lecturas de las ferias del Tiempo Ordinario. */
   ferialApplies: boolean
@@ -313,7 +317,6 @@ export function dayInfo(date: string): LiturgicalDay {
     }
   }
 
-  const civilYear = yearOf(d)
   return {
     date,
     weekday: WEEKDAY_ES[wd],
@@ -327,7 +330,7 @@ export function dayInfo(date: string): LiturgicalDay {
     title,
     liturgicalYear: ly,
     sundayCycle: sundayCycle(ly),
-    ferialCycle: civilYear % 2 === 1 ? 'I' : 'II',
+    ferialCycle: (ly + 1) % 2 === 1 ? 'I' : 'II',
     ferialApplies: span.season === 'ORDINARY',
   }
 }
