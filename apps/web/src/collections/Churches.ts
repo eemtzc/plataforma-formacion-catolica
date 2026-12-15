@@ -17,6 +17,53 @@ export const ZONE_LABELS: Record<(typeof ZONES)[number], string> = {
   WEST_TEXAS: 'Oeste de Texas',
 }
 
+export const SCHEDULE_KINDS = ['MASS', 'CONFESSION', 'ADORATION', 'OTHER'] as const
+export const SCHEDULE_KIND_LABELS: Record<(typeof SCHEDULE_KINDS)[number], string> = {
+  MASS: 'Misa',
+  CONFESSION: 'Confesión',
+  ADORATION: 'Adoración / hora santa',
+  OTHER: 'Otro (liturgia, rosario, devociones, avisos)',
+}
+
+export const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'] as const
+export const DAY_LABELS: Record<(typeof DAYS)[number], string> = {
+  SUN: 'Domingo',
+  MON: 'Lunes',
+  TUE: 'Martes',
+  WED: 'Miércoles',
+  THU: 'Jueves',
+  FRI: 'Viernes',
+  SAT: 'Sábado',
+}
+
+export const FREQUENCIES = ['ALL', 'FIRST', 'SECOND', 'THIRD', 'FOURTH', 'LAST'] as const
+export const FREQUENCY_LABELS: Record<(typeof FREQUENCIES)[number], string> = {
+  ALL: 'Todas las semanas',
+  FIRST: '1.er del mes',
+  SECOND: '2.º del mes',
+  THIRD: '3.er del mes',
+  FOURTH: '4.º del mes',
+  LAST: 'Último del mes',
+}
+
+export const LANGUAGES = ['ES', 'EN', 'BI', 'LA', 'OTHER'] as const
+export const LANGUAGE_LABELS: Record<(typeof LANGUAGES)[number], string> = {
+  ES: 'Español',
+  EN: 'Inglés',
+  BI: 'Bilingüe',
+  LA: 'Latín',
+  OTHER: 'Otro idioma',
+}
+
+const timeField = (name: string, label: string, required = false) => ({
+  name,
+  label,
+  type: 'text' as const,
+  required,
+  validate: (v: string | null | undefined) => (!v || /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? true : 'Escribe la hora en formato 24 horas, por ejemplo 08:30 o 17:00'),
+  admin: { width: '25%', placeholder: '17:00' },
+})
+
 export const Churches: CollectionConfig = {
   slug: 'churches',
   labels: { singular: 'Iglesia', plural: 'Iglesias' },
@@ -88,6 +135,43 @@ export const Churches: CollectionConfig = {
       fields: [
         { name: 'pastor', label: 'Párroco o administrador (se muestra en el sitio)', type: 'text' },
         { name: 'vicars', label: 'Vicarios parroquiales (solo panel)', type: 'text', admin: { description: 'No se muestra al público.' } },
+      ],
+    },
+    {
+      name: 'schedules',
+      label: 'Horarios estructurados',
+      labels: { singular: 'Horario', plural: 'Horarios' },
+      type: 'array',
+      admin: {
+        description:
+          'Cada fila es un horario: tipo, días, hora y, en misas, el idioma. Es lo que usan los filtros del buscador. Una fila sin días ni hora sirve como aviso (por ejemplo "Días de precepto: según se anuncie").',
+        initCollapsed: true,
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'kind', label: 'Tipo', type: 'select', required: true, defaultValue: 'MASS', options: SCHEDULE_KINDS.map((k) => ({ label: SCHEDULE_KIND_LABELS[k], value: k })) },
+            { name: 'days', label: 'Días', type: 'select', hasMany: true, options: DAYS.map((d) => ({ label: DAY_LABELS[d], value: d })) },
+            { name: 'frequency', label: 'Frecuencia', type: 'select', defaultValue: 'ALL', options: FREQUENCIES.map((f) => ({ label: FREQUENCY_LABELS[f], value: f })) },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            timeField('startTime', 'Hora de inicio (24 h)'),
+            timeField('endTime', 'Hora de fin (opcional)'),
+            { name: 'language', label: 'Idioma (misas)', type: 'select', options: LANGUAGES.map((l) => ({ label: LANGUAGE_LABELS[l], value: l })) },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            { name: 'precept', label: 'Misa de precepto', type: 'checkbox', defaultValue: false },
+            { name: 'byAppointment', label: 'También por cita', type: 'checkbox', defaultValue: false },
+          ],
+        },
+        { name: 'note', label: 'Nota (se muestra al público)', type: 'text' },
       ],
     },
     {

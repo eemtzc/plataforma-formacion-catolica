@@ -2,8 +2,9 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
-import { CHURCH_TYPE_LABELS, ZONE_LABELS } from '@/collections/Churches'
+import { CHURCH_TYPE_LABELS, LANGUAGE_LABELS, SCHEDULE_KINDS, ZONE_LABELS } from '@/collections/Churches'
 import { directionsUrl, getChurchBySlug, scheduleLines, telHref } from '@/lib/churches'
+import { groupSchedules, type ScheduleRow } from '@/lib/horarios'
 import { FacetPattern } from '@/components/site/FacetPattern'
 import { SiteFooter } from '@/components/site/Footer'
 import { SiteHeader } from '@/components/site/Header'
@@ -27,6 +28,19 @@ export default async function ChurchPage({ params }: Props) {
   const dir = directionsUrl(c)
   const tel = telHref(c.phone)
   const lines = scheduleLines(c.scheduleText)
+  const rows: ScheduleRow[] = (c.schedules ?? []).map((r) => ({
+    kind: r.kind,
+    days: (r.days ?? []) as ScheduleRow['days'],
+    frequency: (r.frequency ?? 'ALL') as ScheduleRow['frequency'],
+    startTime: r.startTime ?? undefined,
+    endTime: r.endTime ?? undefined,
+    language: (r.language ?? undefined) as ScheduleRow['language'],
+    precept: Boolean(r.precept),
+    byAppointment: Boolean(r.byAppointment),
+    note: r.note ?? undefined,
+  }))
+  const SECTION_TITLE = { MASS: 'Misas', CONFESSION: 'Confesiones', ADORATION: 'Adoración y horas santas', OTHER: 'Otros avisos y devociones' } as const
+  const sections = SCHEDULE_KINDS.map((k) => ({ kind: k, groups: groupSchedules(rows.filter((r) => r.kind === k)) })).filter((s) => s.groups.length > 0)
   const verified = c.lastVerifiedAt ? new Intl.DateTimeFormat('es-MX', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(c.lastVerifiedAt)) : null
 
   return (
@@ -82,12 +96,48 @@ export default async function ChurchPage({ params }: Props) {
 
             <article aria-labelledby="horarios">
               <h2 id="horarios" className="font-display text-4xl font-bold text-marian">Horarios</h2>
-              {lines.length > 0 ? (
+              {sections.length > 0 ? (
+                <div className="mt-6 space-y-8">
+                  {sections.map((sec) => (
+                    <section key={sec.kind} aria-labelledby={`h-${sec.kind}`}>
+                      <h3 id={`h-${sec.kind}`} className="font-display text-3xl font-bold text-marian">{SECTION_TITLE[sec.kind]}</h3>
+                      <ul className="mt-3 divide-y divide-marian/15 border-y border-marian/15">
+                        {sec.groups.map((g, i) => (
+                          <li key={i} className="grid gap-1 py-3 sm:grid-cols-[13rem_1fr]">
+                            <p className="font-semibold text-marian first-letter:uppercase">{g.days || 'Aviso'}</p>
+                            <div>
+                              {g.times.length > 0 && (
+                                <ul className="flex flex-wrap gap-x-5 gap-y-1">
+                                  {g.times.map((t, j) => (
+                                    <li key={j}>
+                                      <span className="font-semibold">{t.time}</span>
+                                      {t.language && <span className="text-charcoal/80"> · {LANGUAGE_LABELS[t.language]}</span>}
+                                      {t.precept && <span className="ml-2 rounded bg-marian px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-ivory">Precepto</span>}
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
+                              {g.byAppointment && <p className="text-sm text-charcoal/80">También con cita: llama a la oficina.</p>}
+                              {g.note && <p className="text-sm text-charcoal/80">{g.note}</p>}
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+              ) : lines.length > 0 ? (
                 <ul className="mt-5 space-y-2 border-l-4 border-gold pl-5 text-lg">
                   {lines.map((l, i) => <li key={i}>{l}</li>)}
                 </ul>
               ) : (
                 <p className="mt-5 text-charcoal/80">Esta iglesia todavía no tiene horarios cargados. Llama a la parroquia para confirmarlos.</p>
+              )}
+              {sections.length > 0 && lines.length > 0 && (
+                <details className="mt-8 max-w-[68ch] border border-marian/25 bg-white">
+                  <summary className="cursor-pointer px-4 py-3 font-semibold text-marian">Ver el texto original de la diócesis</summary>
+                  <ul className="space-y-1 px-4 pb-4 text-sm text-charcoal/85">{lines.map((l, i) => <li key={i}>{l}</li>)}</ul>
+                </details>
               )}
               <p className="mt-8 max-w-[68ch] rounded border-2 border-dashed border-gold-text px-4 py-3 text-sm" role="note">
                 <strong>Confirma antes de ir.</strong> Los horarios aparecen tal como los publicó la diócesis y pueden cambiar. {c.source ? `Fuente: ${c.source}.` : ''}{' '}

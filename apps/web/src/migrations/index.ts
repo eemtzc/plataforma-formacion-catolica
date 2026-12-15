@@ -7,6 +7,7 @@ import * as migration_20261207_153705_cic_enlace from './20261207_153705_cic_enl
 import * as migration_20261207_162827_libros_biblia from './20261207_162827_libros_biblia';
 import * as migration_20261215_170508_anuncios from './20261215_170508_anuncios';
 import * as migration_20261215_174843_iglesias from './20261215_174843_iglesias';
+import * as migration_20261215_175508_horarios_estructurados from './20261215_175508_horarios_estructurados';
 
 export const migrations = [
   {
@@ -52,6 +53,11 @@ export const migrations = [
   {
     up: migration_20261215_174843_iglesias.up,
     down: migration_20261215_174843_iglesias.down,
-    name: '20261215_174843_iglesias'
+    name: '20261215_174843_iglesias',
+  },
+  {
+    up: migration_20261215_175508_horarios_estructurados.up,
+    down: migration_20261215_175508_horarios_estructurados.down,
+    name: '20261215_175508_horarios_estructurados'
   },
 ];

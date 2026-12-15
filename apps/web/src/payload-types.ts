@@ -377,6 +377,23 @@ export interface Church {
    */
   vicars?: string | null;
   /**
+   * Cada fila es un horario: tipo, días, hora y, en misas, el idioma. Es lo que usan los filtros del buscador. Una fila sin días ni hora sirve como aviso (por ejemplo "Días de precepto: según se anuncie").
+   */
+  schedules?:
+    | {
+        kind: 'MASS' | 'CONFESSION' | 'ADORATION' | 'OTHER';
+        days?: ('SUN' | 'MON' | 'TUE' | 'WED' | 'THU' | 'FRI' | 'SAT')[] | null;
+        frequency?: ('ALL' | 'FIRST' | 'SECOND' | 'THIRD' | 'FOURTH' | 'LAST') | null;
+        startTime?: string | null;
+        endTime?: string | null;
+        language?: ('ES' | 'EN' | 'BI' | 'LA' | 'OTHER') | null;
+        precept?: boolean | null;
+        byAppointment?: boolean | null;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Texto tal como lo publicó la diócesis. Se muestra en la página de la iglesia mientras los horarios se estructuran. Separa los bloques con " | " o con saltos de línea.
    */
   scheduleText?: string | null;
@@ -604,6 +621,20 @@ export interface ChurchesSelect<T extends boolean = true> {
   website?: T;
   pastor?: T;
   vicars?: T;
+  schedules?:
+    | T
+    | {
+        kind?: T;
+        days?: T;
+        frequency?: T;
+        startTime?: T;
+        endTime?: T;
+        language?: T;
+        precept?: T;
+        byAppointment?: T;
+        note?: T;
+        id?: T;
+      };
   scheduleText?: T;
   source?: T;
   lastVerifiedAt?: T;
