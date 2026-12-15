@@ -5,7 +5,7 @@ const links = [
   { href: '/formacion', label: 'Formación' },
   { href: '/#liturgia', label: 'Liturgia' },
   { href: '/#oraciones', label: 'Oraciones' },
-  { href: '/#parroquias', label: 'Encuentra tu parroquia' },
+  { href: '/parroquias', label: 'Encuentra tu parroquia' },
 ]
 
 export function SiteHeader() {

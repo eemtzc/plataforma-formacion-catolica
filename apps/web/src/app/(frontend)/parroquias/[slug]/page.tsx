@@ -1,0 +1,103 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { getPayload } from 'payload'
+import config from '@/payload.config'
+import { CHURCH_TYPE_LABELS, ZONE_LABELS } from '@/collections/Churches'
+import { directionsUrl, getChurchBySlug, scheduleLines, telHref } from '@/lib/churches'
+import { FacetPattern } from '@/components/site/FacetPattern'
+import { SiteFooter } from '@/components/site/Footer'
+import { SiteHeader } from '@/components/site/Header'
+
+export const dynamic = 'force-dynamic'
+
+type Props = { params: Promise<{ slug: string }> }
+
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params
+  const c = await getChurchBySlug(await getPayload({ config: await config }), slug)
+  return { title: c ? `${c.name} · Hagamos Oración` : 'Hagamos Oración' }
+}
+
+export default async function ChurchPage({ params }: Props) {
+  const { slug } = await params
+  const payload = await getPayload({ config: await config })
+  const c = await getChurchBySlug(payload, slug)
+  if (!c) notFound()
+
+  const dir = directionsUrl(c)
+  const tel = telHref(c.phone)
+  const lines = scheduleLines(c.scheduleText)
+  const verified = c.lastVerifiedAt ? new Intl.DateTimeFormat('es-MX', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(c.lastVerifiedAt)) : null
+
+  return (
+    <>
+      {!c.published && <p className="bg-gold-bright px-4 py-1.5 text-center text-sm font-semibold text-ink">Vista previa: esta iglesia no está publicada. El público no la vería.</p>}
+      <SiteHeader />
+      <main>
+        <section className="relative isolate overflow-hidden bg-marian text-ivory">
+          <FacetPattern className="absolute inset-0 -z-10 h-full w-full opacity-40" />
+          <div className="mx-auto max-w-6xl px-4 py-12 md:py-14">
+            <nav aria-label="Ruta" className="text-sm text-ivory/80">
+              <Link href="/" className="underline-offset-4 hover:underline">Inicio</Link> <span aria-hidden="true">›</span>{' '}
+              <Link href="/parroquias" className="underline-offset-4 hover:underline">Encuentra tu parroquia</Link> <span aria-hidden="true">›</span>{' '}
+              <span aria-current="page">{c.name}</span>
+            </nav>
+            <p className="eyebrow mt-6 text-gold-bright">{CHURCH_TYPE_LABELS[c.type]}{c.zone ? ` · ${ZONE_LABELS[c.zone]}` : ''}</p>
+            <h1 className="font-display text-5xl font-bold leading-[0.98] md:text-7xl">{c.name}</h1>
+          </div>
+        </section>
+
+        <section className="bg-ivory py-12">
+          <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
+            <aside aria-labelledby="datos" className="self-start border-2 border-marian bg-white" style={{ borderTop: '6px solid #b89b5e' }}>
+              <h2 id="datos" className="px-5 pt-4 font-display text-3xl font-bold text-marian">Datos</h2>
+              <dl className="space-y-4 px-5 pb-5 pt-2">
+                <div>
+                  <dt className="eyebrow text-gold-text">Dirección</dt>
+                  <dd>{c.address ? <>{c.address}<br />{[c.city, `TX ${c.postalCode ?? ''}`.trim()].filter(Boolean).join(', ')}</> : <span className="text-charcoal/70">No disponible</span>}{c.poBox && <><br />Apartado postal: {c.poBox}</>}</dd>
+                </div>
+                <div>
+                  <dt className="eyebrow text-gold-text">Teléfono</dt>
+                  <dd>{tel && c.phone ? <a href={tel} className="font-semibold text-marian underline">{c.phone}</a> : <span className="text-charcoal/70">No disponible</span>}</dd>
+                </div>
+                {c.pastor && (
+                  <div>
+                    <dt className="eyebrow text-gold-text">Párroco o administrador</dt>
+                    <dd>{c.pastor}</dd>
+                  </div>
+                )}
+                {c.website && (
+                  <div>
+                    <dt className="eyebrow text-gold-text">Sitio web</dt>
+                    <dd><a href={c.website} target="_blank" rel="noopener noreferrer" className="font-semibold text-marian underline">Visitar sitio<span className="sr-only"> (se abre en otra pestaña)</span></a></dd>
+                  </div>
+                )}
+                {dir ? (
+                  <a href={dir} target="_blank" rel="noopener noreferrer" className="inline-block rounded bg-marian px-5 py-3 font-bold text-ivory hover:bg-ink">Cómo llegar <span aria-hidden="true">↗</span><span className="sr-only"> (se abre en otra pestaña)</span></a>
+                ) : (
+                  <p className="text-sm text-charcoal/70">Sin dirección registrada, por eso no hay botón de "Cómo llegar".</p>
+                )}
+              </dl>
+            </aside>
+
+            <article aria-labelledby="horarios">
+              <h2 id="horarios" className="font-display text-4xl font-bold text-marian">Horarios</h2>
+              {lines.length > 0 ? (
+                <ul className="mt-5 space-y-2 border-l-4 border-gold pl-5 text-lg">
+                  {lines.map((l, i) => <li key={i}>{l}</li>)}
+                </ul>
+              ) : (
+                <p className="mt-5 text-charcoal/80">Esta iglesia todavía no tiene horarios cargados. Llama a la parroquia para confirmarlos.</p>
+              )}
+              <p className="mt-8 max-w-[68ch] rounded border-2 border-dashed border-gold-text px-4 py-3 text-sm" role="note">
+                <strong>Confirma antes de ir.</strong> Los horarios aparecen tal como los publicó la diócesis y pueden cambiar. {c.source ? `Fuente: ${c.source}.` : ''}{' '}
+                {verified ? `Última verificación con la iglesia: ${verified}.` : 'Todavía no se han confirmado con la iglesia.'}
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
+  )
+}

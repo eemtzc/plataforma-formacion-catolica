@@ -71,6 +71,7 @@ export interface Config {
     media: Media;
     articles: Article;
     banners: Banner;
+    churches: Church;
     'totp-attempts': TotpAttempt;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -83,6 +84,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     banners: BannersSelect<false> | BannersSelect<true>;
+    churches: ChurchesSelect<false> | ChurchesSelect<true>;
     'totp-attempts': TotpAttemptsSelect<false> | TotpAttemptsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -341,6 +343,56 @@ export interface Banner {
   createdAt: string;
 }
 /**
+ * Parroquias, misiones, catedral e iglesias de la Diócesis de El Paso. Los horarios se revisan con cada iglesia.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "churches".
+ */
+export interface Church {
+  id: number;
+  name: string;
+  /**
+   * Si está activo, la dirección web se genera sola al guardar.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * Parte del enlace de la iglesia. Si la cambias, el enlace anterior deja de funcionar.
+   */
+  slug: string;
+  type: 'CATHEDRAL' | 'PARISH' | 'MISSION' | 'CHURCH';
+  zone?: ('EL_PASO' | 'WEST_TEXAS') | null;
+  published?: boolean | null;
+  city?: string | null;
+  /**
+   * Calle y número. Sin dirección no se muestra el botón "Cómo llegar".
+   */
+  address?: string | null;
+  postalCode?: string | null;
+  poBox?: string | null;
+  phone?: string | null;
+  website?: string | null;
+  pastor?: string | null;
+  /**
+   * No se muestra al público.
+   */
+  vicars?: string | null;
+  /**
+   * Texto tal como lo publicó la diócesis. Se muestra en la página de la iglesia mientras los horarios se estructuran. Separa los bloques con " | " o con saltos de línea.
+   */
+  scheduleText?: string | null;
+  /**
+   * Por ejemplo: "Página de la diócesis, consultada el 12/12/2026".
+   */
+  source?: string | null;
+  /**
+   * Déjala vacía si todavía no se ha confirmado con la parroquia.
+   */
+  lastVerifiedAt?: string | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "totp-attempts".
  */
@@ -388,6 +440,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'banners';
         value: number | Banner;
+      } | null)
+    | ({
+        relationTo: 'churches';
+        value: number | Church;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -526,6 +582,32 @@ export interface BannersSelect<T extends boolean = true> {
   endDate?: T;
   order?: T;
   published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "churches_select".
+ */
+export interface ChurchesSelect<T extends boolean = true> {
+  name?: T;
+  generateSlug?: T;
+  slug?: T;
+  type?: T;
+  zone?: T;
+  published?: T;
+  city?: T;
+  address?: T;
+  postalCode?: T;
+  poBox?: T;
+  phone?: T;
+  website?: T;
+  pastor?: T;
+  vicars?: T;
+  scheduleText?: T;
+  source?: T;
+  lastVerifiedAt?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

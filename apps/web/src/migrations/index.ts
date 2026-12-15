@@ -6,6 +6,7 @@ import * as migration_20261207_151838_slug_auto from './20261207_151838_slug_aut
 import * as migration_20261207_153705_cic_enlace from './20261207_153705_cic_enlace';
 import * as migration_20261207_162827_libros_biblia from './20261207_162827_libros_biblia';
 import * as migration_20261215_170508_anuncios from './20261215_170508_anuncios';
+import * as migration_20261215_174843_iglesias from './20261215_174843_iglesias';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261215_170508_anuncios.up,
     down: migration_20261215_170508_anuncios.down,
-    name: '20261215_170508_anuncios'
+    name: '20261215_170508_anuncios',
+  },
+  {
+    up: migration_20261215_174843_iglesias.up,
+    down: migration_20261215_174843_iglesias.down,
+    name: '20261215_174843_iglesias'
   },
 ];
