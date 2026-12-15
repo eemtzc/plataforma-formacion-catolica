@@ -59,8 +59,8 @@ export function LiturgicalSection({ today }: { today: string }) {
       </div>
 
       {/* El año completo */}
-      <div className="border-t-2 border-gold">
-        <div className="mx-auto max-w-6xl px-4 py-8">
+      <div>
+        <div className="mx-auto max-w-6xl px-4 pb-10 pt-12">
           <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="font-display text-3xl font-bold">El año litúrgico {yearLabel}</h3>
             <p className="text-sm text-ivory/75">Se calcula automáticamente. Aún no incluye fiestas de santos.</p>

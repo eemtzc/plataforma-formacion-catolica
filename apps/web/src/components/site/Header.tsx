@@ -2,10 +2,10 @@ import Link from 'next/link'
 import { RosetteMark } from './Rosette'
 
 const links = [
-  { href: '#formacion', label: 'Formación' },
-  { href: '#liturgia', label: 'Liturgia' },
-  { href: '#oraciones', label: 'Oraciones' },
-  { href: '#parroquias', label: 'Encuentra tu parroquia' },
+  { href: '/formacion', label: 'Formación' },
+  { href: '/#liturgia', label: 'Liturgia' },
+  { href: '/#oraciones', label: 'Oraciones' },
+  { href: '/#parroquias', label: 'Encuentra tu parroquia' },
 ]
 
 export function SiteHeader() {
@@ -20,9 +20,9 @@ export function SiteHeader() {
         {/* Escritorio */}
         <nav aria-label="Principal" className="hidden items-center gap-6 md:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="font-semibold text-ivory/90 underline-offset-8 hover:text-gold-bright hover:underline">
+            <Link key={l.href} href={l.href} className="font-semibold text-ivory/90 underline-offset-8 hover:text-gold-bright hover:underline">
               {l.label}
-            </a>
+            </Link>
           ))}
           <span className="flex items-center gap-2 text-ivory/60" title="Sitio en preparación">
             Caballeros de Colón
@@ -39,9 +39,9 @@ export function SiteHeader() {
             <ul className="space-y-3">
               {links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="block py-1 font-semibold">
+                  <Link href={l.href} className="block py-1 font-semibold">
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li className="flex items-center gap-2 py-1 text-ivory/60">

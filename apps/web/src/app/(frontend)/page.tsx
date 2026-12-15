@@ -40,7 +40,7 @@ export default async function HomePage({ searchParams }: Props) {
       <SiteHeader />
       <main>
         {slides.length > 0 && (
-          <section className="relative isolate overflow-hidden bg-ink py-8 md:py-12">
+          <section className="relative isolate overflow-hidden bg-ink pb-12 pt-8 md:pb-20 md:pt-12">
             <div className="mx-auto max-w-6xl px-4">
               <Carousel slides={slides} />
             </div>

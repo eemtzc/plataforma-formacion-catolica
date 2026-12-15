@@ -74,6 +74,8 @@ export const DOCTRINAL_LABELS: Record<(typeof DOCTRINAL)[number], string> = {
   THEOLOGICAL_INTERPRETATION: 'Interpretación teológica',
 }
 
+export const FORMATION_LABELS = { INTRO: 'Introductorio', INTERMEDIATE: 'Intermedio', ADVANCED: 'Avanzado' } as const
+
 export const Articles: CollectionConfig = {
   slug: 'articles',
   labels: { singular: 'Artículo', plural: 'Artículos' },
