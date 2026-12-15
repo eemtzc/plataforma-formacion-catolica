@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { RosetteMark } from './Rosette'
 
 const links = [
+  { href: '/', label: 'Inicio' },
   { href: '/formacion', label: 'Formación' },
   { href: '/#liturgia', label: 'Liturgia' },
   { href: '/#oraciones', label: 'Oraciones' },
