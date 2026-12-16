@@ -1,0 +1,59 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { getPayload } from 'payload'
+import ReactMarkdown from 'react-markdown'
+import config from '@/payload.config'
+import { canSeeDrafts } from '@/lib/articles'
+import { getPrayerBySlug } from '@/lib/prayers'
+import { FacetPattern } from '@/components/site/FacetPattern'
+import { SiteFooter } from '@/components/site/Footer'
+import { SiteHeader } from '@/components/site/Header'
+
+export const dynamic = 'force-dynamic'
+
+type Props = { params: Promise<{ slug: string }> }
+
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params
+  const payload = await getPayload({ config: await config })
+  const p = await getPrayerBySlug(payload, slug, await canSeeDrafts(payload))
+  return { title: p ? `${p.title} · Hagamos Oración` : 'Hagamos Oración' }
+}
+
+export default async function PrayerPage({ params }: Props) {
+  const { slug } = await params
+  const payload = await getPayload({ config: await config })
+  const p = await getPrayerBySlug(payload, slug, await canSeeDrafts(payload))
+  if (!p) notFound()
+
+  return (
+    <>
+      {!p.published && <p className="bg-gold-bright px-4 py-1.5 text-center text-sm font-semibold text-ink">Vista previa: esta oración no está publicada. El público no la ve.</p>}
+      <SiteHeader />
+      <main>
+        <section className="relative isolate overflow-hidden bg-marian text-ivory">
+          <FacetPattern className="absolute inset-0 -z-10 h-full w-full opacity-40" />
+          <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+            <nav aria-label="Ruta" className="text-sm text-ivory/80">
+              <Link href="/" className="underline-offset-4 hover:underline">Inicio</Link> <span aria-hidden="true">›</span>{' '}
+              <Link href="/oraciones" className="underline-offset-4 hover:underline">Oraciones</Link> <span aria-hidden="true">›</span>{' '}
+              <span aria-current="page">{p.title}</span>
+            </nav>
+            <h1 className="rise mt-5 max-w-4xl font-display text-5xl font-bold leading-[0.98] md:text-7xl">{p.title}</h1>
+          </div>
+        </section>
+        <section className="bg-ivory py-12">
+          <div className="mx-auto max-w-6xl px-4">
+            <div className="max-w-[60ch] space-y-5 font-display text-2xl leading-relaxed text-ink md:text-3xl [&_strong]:font-bold">
+              <ReactMarkdown>{p.body}</ReactMarkdown>
+            </div>
+            <p className="mt-12 max-w-[68ch] border-t border-marian/20 pt-4 text-sm text-charcoal/80">
+              Fuente del texto: {p.sourceUrl ? <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-marian underline">{p.source}<span className="sr-only"> (se abre en otra pestaña)</span></a> : p.source}.
+            </p>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
+  )
+}

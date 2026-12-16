@@ -12,6 +12,7 @@ import { Media } from './collections/Media'
 import { Articles } from './collections/Articles'
 import { Banners } from './collections/Banners'
 import { Churches } from './collections/Churches'
+import { Prayers } from './collections/Prayers'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -28,7 +29,7 @@ export default buildConfig({
   },
   // Spanish only for now (Eduardo, 2026-12-07). To bring English back: add `en` here and to `localization`, then migrate.
   i18n: { supportedLanguages: { es }, fallbackLanguage: 'es' },
-  collections: [Users, Media, Articles, Banners, Churches],
+  collections: [Users, Media, Articles, Banners, Churches, Prayers],
   localization: { locales: ['es'], defaultLocale: 'es', fallback: false },
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

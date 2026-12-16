@@ -72,6 +72,7 @@ export interface Config {
     articles: Article;
     banners: Banner;
     churches: Church;
+    prayers: Prayer;
     'totp-attempts': TotpAttempt;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -85,6 +86,7 @@ export interface Config {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     banners: BannersSelect<false> | BannersSelect<true>;
     churches: ChurchesSelect<false> | ChurchesSelect<true>;
+    prayers: PrayersSelect<false> | PrayersSelect<true>;
     'totp-attempts': TotpAttemptsSelect<false> | TotpAttemptsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -133,7 +135,6 @@ export interface User {
   id: number;
   role: 'admin' | 'editor' | 'author' | 'reviewer';
   totpSecret?: string | null;
-  hasTotp?: boolean | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -411,6 +412,40 @@ export interface Church {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "prayers".
+ */
+export interface Prayer {
+  id: number;
+  /**
+   * Por ejemplo: Padre Nuestro, Ave María.
+   */
+  title: string;
+  /**
+   * Si está activo, la dirección se genera sola al guardar. Desactívalo para escribirla a mano.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * Parte del enlace de la oración, por ejemplo: padre-nuestro. Si la cambias después de publicar, el enlace anterior deja de funcionar.
+   */
+  slug: string;
+  /**
+   * Una línea en blanco separa los párrafos. Para saltos de línea dentro de un párrafo, termina la línea con dos espacios.
+   */
+  body: string;
+  /**
+   * De dónde se tomó esta versión del texto (libro, sitio o edición). Obligatorio: así se sabe que la versión es la aprobada.
+   */
+  source: string;
+  sourceUrl?: string | null;
+  /**
+   * Solo las oraciones publicadas las ve el público.
+   */
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "totp-attempts".
  */
 export interface TotpAttempt {
@@ -461,6 +496,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'churches';
         value: number | Church;
+      } | null)
+    | ({
+        relationTo: 'prayers';
+        value: number | Prayer;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -511,7 +550,6 @@ export interface PayloadMigration {
 export interface UsersSelect<T extends boolean = true> {
   role?: T;
   totpSecret?: T;
-  hasTotp?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -639,6 +677,21 @@ export interface ChurchesSelect<T extends boolean = true> {
   source?: T;
   lastVerifiedAt?: T;
   notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "prayers_select".
+ */
+export interface PrayersSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  body?: T;
+  source?: T;
+  sourceUrl?: T;
+  published?: T;
   updatedAt?: T;
   createdAt?: T;
 }
