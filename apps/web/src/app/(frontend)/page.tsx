@@ -5,7 +5,10 @@ import config from '@/payload.config'
 import { getActiveBanners } from '@/lib/banners'
 import { todayInElPaso } from '@/lib/liturgia'
 import { Carousel, type Slide } from '@/components/site/Carousel'
-import { FinderDemo } from '@/components/site/FinderDemo'
+import { CHURCH_TYPE_LABELS, DAYS, LANGUAGE_LABELS } from '@/collections/Churches'
+import { directionsUrl, listChurches, telHref } from '@/lib/churches'
+import { daysText, rangeText } from '@/lib/horarios'
+import { ChurchFinder, type FinderChurch, type Kind } from '@/components/site/ChurchFinder'
 import { SiteFooter } from '@/components/site/Footer'
 import { SiteHeader } from '@/components/site/Header'
 import { LiturgicalSection } from '@/components/site/LiturgicalSection'
@@ -32,6 +35,40 @@ export default async function HomePage({ searchParams }: Props) {
     link: b.link,
   }))
 
+  // Solo las iglesias con horarios estructurados (ya revisados) entran al buscador.
+  const FINDER_KINDS: Kind[] = ['MASS', 'CONFESSION', 'ADORATION', 'HOLY_HOUR']
+  const { churches } = await listChurches(payload, {})
+  const finderChurches: FinderChurch[] = churches
+    .map((c) => ({
+      id: c.id,
+      name: c.name,
+      slug: c.slug,
+      typeLabel: CHURCH_TYPE_LABELS[c.type],
+      city: c.city ?? undefined,
+      address: c.address ? [c.address, c.city].filter(Boolean).join(', ') : undefined,
+      phone: c.phone ?? undefined,
+      tel: telHref(c.phone) ?? undefined,
+      directions: directionsUrl(c) ?? undefined,
+      entries: (c.schedules ?? [])
+        .filter((r) => FINDER_KINDS.includes(r.kind as Kind))
+        .map((r) => {
+          const days = (r.days ?? []) as (typeof DAYS)[number][]
+          const frequency = (r.frequency ?? 'ALL') as Parameters<typeof daysText>[0]['frequency']
+          return {
+            kind: r.kind as Kind,
+            dayIdx: days.map((d) => DAYS.indexOf(d)),
+            days: daysText({ days, frequency }),
+            time: rangeText(r.startTime ?? undefined, r.endTime ?? undefined),
+            lang: r.language ?? undefined,
+            langLabel: r.language ? LANGUAGE_LABELS[r.language] : undefined,
+            precept: Boolean(r.precept),
+            byAppointment: Boolean(r.byAppointment),
+            note: r.note || undefined,
+          }
+        }),
+    }))
+    .filter((c) => c.entries.length > 0)
+
   return (
     <>
       <p className="bg-gold-bright px-4 py-1.5 text-center text-sm font-semibold text-ink">
@@ -57,7 +94,7 @@ export default async function HomePage({ searchParams }: Props) {
             </h2>
             <p className="mt-3 max-w-2xl text-lg text-charcoal/85">Busca por lo que necesitas, por el día y por el idioma, o escribe el nombre de tu parroquia, iglesia o misión.</p>
             <div className="mt-10">
-              <FinderDemo todayDow={todayDow} />
+              <ChurchFinder churches={finderChurches} todayDow={todayDow} total={churches.length} />
             </div>
           </div>
         </section>

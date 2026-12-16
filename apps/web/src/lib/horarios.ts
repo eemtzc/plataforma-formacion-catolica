@@ -250,7 +250,7 @@ export interface ShownGroup {
 }
 
 const hm = (t: string) => t.split(':').map(Number).reduce((h, m) => h * 60 + m)
-function rangeText(start?: string, end?: string): string {
+export function rangeText(start?: string, end?: string): string {
   if (!start) return ''
   if (!end) return timeText(start)
   const a = timeText(start), b = timeText(end)
