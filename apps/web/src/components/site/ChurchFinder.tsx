@@ -35,11 +35,13 @@ const KINDS: { id: Kind; label: string; hint: string }[] = [
   { id: 'HOLY_HOUR', label: 'Hora Santa', hint: 'Oración ante el Santísimo' },
 ]
 const WHEN = [
-  { id: 'any', label: 'Cualquier día' },
   { id: 'today', label: 'Hoy' },
   { id: 'tomorrow', label: 'Mañana' },
   { id: 'sunday', label: 'Este domingo' },
+  { id: 'any', label: 'Cualquier día' },
 ]
+// Cada tarjeta muestra como máximo estas horas; el resto se ve en la ficha de la iglesia.
+const MAX_TIMES = 4
 const LANGS = [
   { id: 'any', label: 'Cualquiera' },
   { id: 'ES', label: 'Español' },
@@ -64,7 +66,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 
 export function ChurchFinder({ churches, todayDow, total }: { churches: FinderChurch[]; todayDow: number; total: number }) {
   const [kind, setKind] = useState<Kind>('MASS')
-  const [when, setWhen] = useState('any')
+  const [when, setWhen] = useState('today')
   const [lang, setLang] = useState('any')
   const [q, setQ] = useState('')
 
@@ -85,7 +87,16 @@ export function ChurchFinder({ churches, todayDow, total }: { churches: FinderCh
             if (g) g.times.push(e)
             else groups.push({ days: e.days, note: e.note, byAppointment: e.byAppointment, times: [e] })
           }
-          return { ...c, groups }
+          // Recorta a MAX_TIMES horas para que todas las tarjetas midan parecido.
+          let left = MAX_TIMES
+          const shown: typeof groups = []
+          for (const g of groups) {
+            if (left <= 0) break
+            shown.push({ ...g, times: g.times.slice(0, left) })
+            left -= g.times.length
+          }
+          const more = hits.length - shown.reduce((n, g) => n + g.times.length, 0)
+          return { ...c, groups: shown, more }
         })
         .filter((c) => c.groups.length > 0),
     [churches, kind, dayFilter, lang, q],
@@ -150,6 +161,7 @@ export function ChurchFinder({ churches, todayDow, total }: { churches: FinderCh
       <h3 className="mt-6 font-display text-2xl font-bold text-marian" aria-live="polite">
         {results.length === 0 ? 'Ninguna coincidencia' : `${results.length} ${results.length === 1 ? 'resultado' : 'resultados'}`}
       </h3>
+      {results.length === 0 && when !== 'any' && <p className="mt-2 text-charcoal/85">No hay horarios para ese día con estos filtros. Prueba con «Cualquier día».</p>}
       <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {results.map((c) => (
           <li key={c.id} className="flex flex-col border-2 border-marian/25 bg-white p-5" style={{ borderTop: '6px solid #b89b5e' }}>
@@ -164,7 +176,7 @@ export function ChurchFinder({ churches, todayDow, total }: { churches: FinderCh
             {c.tel && c.phone && (
               <p className="text-sm"><a href={c.tel} className="font-semibold text-marian underline">{c.phone}</a></p>
             )}
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-3 min-h-40 space-y-2">
               {c.groups.map((g, i) => (
                 <li key={i}>
                   <p className="font-semibold text-marian first-letter:uppercase">{g.days || 'Aviso'}</p>
@@ -181,6 +193,7 @@ export function ChurchFinder({ churches, todayDow, total }: { churches: FinderCh
                   {g.note && <p className="text-sm text-charcoal/80">{g.note}</p>}
                 </li>
               ))}
+              {c.more > 0 && <li className="text-sm font-semibold text-marian">y {c.more} {c.more === 1 ? 'horario más' : 'horarios más'}</li>}
             </ul>
             <div className="mt-auto flex flex-wrap gap-2 pt-4">
               <Link href={`/parroquias/${c.slug}`} className="rounded bg-marian px-4 py-2 text-sm font-bold text-ivory hover:bg-ink">Ver todos los horarios</Link>
