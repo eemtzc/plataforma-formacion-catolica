@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
@@ -32,14 +33,22 @@ export default async function PrayerPage({ params }: Props) {
       <SiteHeader />
       <main>
         <section className="relative isolate overflow-hidden bg-marian text-ivory">
-          <FacetPattern className="absolute inset-0 -z-10 h-full w-full opacity-40" />
-          <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+          {p.image?.url ? (
+            <>
+              <Image src={p.image.url} alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
+              <div className="absolute inset-0 -z-10 bg-gradient-to-r from-marian/95 via-marian/75 to-marian/40" aria-hidden="true" />
+            </>
+          ) : (
+            <FacetPattern className="absolute inset-0 -z-10 h-full w-full opacity-40" />
+          )}
+          <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
             <nav aria-label="Ruta" className="text-sm text-ivory/80">
               <Link href="/" className="underline-offset-4 hover:underline">Inicio</Link> <span aria-hidden="true">›</span>{' '}
               <Link href="/oraciones" className="underline-offset-4 hover:underline">Oraciones</Link> <span aria-hidden="true">›</span>{' '}
               <span aria-current="page">{p.title}</span>
             </nav>
             <h1 className="rise mt-5 max-w-4xl font-display text-5xl font-bold leading-[0.98] md:text-7xl">{p.title}</h1>
+            {p.image?.url && <p className="mt-6 text-xs text-ivory/80">Foto: {p.image.credit}. Licencia: {p.image.license}.</p>}
           </div>
         </section>
         <section className="bg-ivory py-12">

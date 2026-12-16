@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
@@ -33,11 +34,18 @@ export default async function OracionesPage() {
             ) : (
               <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {prayers.map((p) => (
-                  <li key={p.id} className="border-2 border-marian/25 bg-white p-6" style={{ borderTop: '6px solid #b89b5e' }}>
+                  <li key={p.id} className="border-2 border-marian/25 bg-white" style={{ borderTop: '6px solid #b89b5e' }}>
+                    {p.image?.url && (
+                      <div className="relative aspect-[16/9] w-full">
+                        <Image src={p.image.url} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+                      </div>
+                    )}
+                    <div className="p-6">
                     <h2 className="font-display text-3xl font-bold leading-tight text-marian">
                       <Link href={`/oraciones/${p.slug}`} className="underline-offset-4 hover:underline">{p.title}</Link>
                     </h2>
                     {drafts && !p.published && <p className="mt-3"><span className="rounded bg-gold-bright px-2 py-0.5 text-xs font-semibold text-ink">Sin publicar</span></p>}
+                    </div>
                   </li>
                 ))}
               </ul>

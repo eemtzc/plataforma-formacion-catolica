@@ -429,6 +429,10 @@ export interface Prayer {
    */
   slug: string;
   /**
+   * Elige una imagen de la sección Imágenes y archivos, o sube una nueva. Se muestra en el encabezado de la oración. Mejor horizontal (16:9).
+   */
+  image?: (number | null) | Media;
+  /**
    * Una línea en blanco separa los párrafos. Para saltos de línea dentro de un párrafo, termina la línea con dos espacios.
    */
   body: string;
@@ -688,6 +692,7 @@ export interface PrayersSelect<T extends boolean = true> {
   title?: T;
   generateSlug?: T;
   slug?: T;
+  image?: T;
   body?: T;
   source?: T;
   sourceUrl?: T;

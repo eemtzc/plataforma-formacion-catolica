@@ -31,6 +31,13 @@ export const Prayers: CollectionConfig = {
         return row
       },
     }),
+    {
+      name: 'image',
+      label: 'Foto del encabezado',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'Elige una imagen de la sección Imágenes y archivos, o sube una nueva. Se muestra en el encabezado de la oración. Mejor horizontal (16:9).' },
+    },
     { name: 'body', label: 'Texto de la oración (Markdown)', type: 'code', required: true, admin: { language: 'markdown', description: 'Una línea en blanco separa los párrafos. Para saltos de línea dentro de un párrafo, termina la línea con dos espacios.' } },
     {
       name: 'source',
