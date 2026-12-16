@@ -22,7 +22,7 @@ export const SCHEDULE_KIND_LABELS: Record<(typeof SCHEDULE_KINDS)[number], strin
   MASS: 'Misa',
   CONFESSION: 'Confesión',
   ADORATION: 'Adoración Eucarística',
-  HOLY_HOUR: 'Hora santa',
+  HOLY_HOUR: 'Hora Santa',
   OTHER: 'Otro (liturgia, rosario, devociones, avisos)',
 }
 

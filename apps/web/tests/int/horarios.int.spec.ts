@@ -153,10 +153,10 @@ describe('agrupar horarios para mostrarlos', () => {
 })
 
 describe('hora santa es un tipo aparte de adoración', () => {
-  it('H en el borrador y "Hora santa" en la hoja dan HOLY_HOUR; Adoración sigue siendo ADORATION', () => {
+  it('H en el borrador y "Hora Santa" en la hoja dan HOLY_HOUR; Adoración sigue siendo ADORATION', () => {
     const [h] = parseLine('X', 'H Jue 6p-7p')
     expect(h.row.kind).toBe('HOLY_HOUR')
-    expect(parseKind('Hora santa')).toBe('HOLY_HOUR')
+    expect(parseKind('Hora Santa')).toBe('HOLY_HOUR')
     expect(parseKind('Adoración')).toBe('ADORATION')
     expect(parseKind('Adoración Eucarística')).toBe('ADORATION')
     expect(parseKind('Exposición')).toBe('ADORATION')

@@ -24,7 +24,7 @@ export interface ScheduleRow {
 
 // ---------- Valores en español de la hoja ----------
 
-export const KIND_SHEET: Record<Kind, string> = { MASS: 'Misa', CONFESSION: 'Confesión', ADORATION: 'Adoración Eucarística', HOLY_HOUR: 'Hora santa', OTHER: 'Otro' }
+export const KIND_SHEET: Record<Kind, string> = { MASS: 'Misa', CONFESSION: 'Confesión', ADORATION: 'Adoración Eucarística', HOLY_HOUR: 'Hora Santa', OTHER: 'Otro' }
 export const DAY_SHEET: Record<Day, string> = { SUN: 'Dom', MON: 'Lun', TUE: 'Mar', WED: 'Mie', THU: 'Jue', FRI: 'Vie', SAT: 'Sab' }
 export const FREQ_SHEET: Record<Frequency, string> = { ALL: 'Todos', FIRST: '1.º', SECOND: '2.º', THIRD: '3.º', FOURTH: '4.º', LAST: 'Último' }
 export const LANG_SHEET: Record<Language, string> = { ES: 'Español', EN: 'Inglés', BI: 'Bilingüe', LA: 'Latín', OTHER: 'Otro' }
@@ -68,7 +68,7 @@ export class SheetError extends Error {}
 
 export function parseKind(v: string): Kind {
   const k = KIND_IN[key(v)]
-  if (!k) throw new SheetError(`Tipo "${v}" no reconocido (usa Misa, Confesión, Adoración Eucarística, Hora santa u Otro)`)
+  if (!k) throw new SheetError(`Tipo "${v}" no reconocido (usa Misa, Confesión, Adoración Eucarística, Hora Santa u Otro)`)
   return k
 }
 

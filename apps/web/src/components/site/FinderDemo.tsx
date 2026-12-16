@@ -31,7 +31,7 @@ const KINDS: { id: Kind; label: string; hint: string }[] = [
   { id: 'mass', label: 'Misas', hint: 'Horarios por día, de precepto y entre semana' },
   { id: 'confession', label: 'Confesiones', hint: 'Días y horas de cada iglesia' },
   { id: 'adoration', label: 'Adoración Eucarística', hint: 'Exposición del Santísimo' },
-  { id: 'holyhour', label: 'Hora santa', hint: 'Oración dirigida ante el Santísimo' },
+  { id: 'holyhour', label: 'Hora Santa', hint: 'Oración dirigida ante el Santísimo' },
 ]
 const WHEN = [
   { id: 'any', label: 'Cualquier día' },
