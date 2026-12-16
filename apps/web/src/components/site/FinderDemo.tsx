@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 
 // DATOS DE EJEMPLO: no son iglesias ni horarios reales. Solo muestran cómo se sentirá el buscador.
-type Kind = 'mass' | 'confession' | 'adoration'
+type Kind = 'mass' | 'confession' | 'adoration' | 'holyhour'
 type Lang = 'es' | 'en' | 'bi' | 'other'
 type Entry = { kind: Kind; days: number[]; time: string; lang?: Lang; precept?: boolean }
 type Church = { name: string; type: string; address: string; entries: Entry[] }
@@ -17,7 +17,7 @@ const DEMO: Church[] = [
   ] },
   { name: 'Iglesia de ejemplo B', type: 'Misión', address: 'Avenida de ejemplo 200', entries: [
     { kind: 'mass', days: [0], time: '10:30 a. m.', lang: 'bi', precept: true },
-    { kind: 'adoration', days: [4], time: '6:00 – 7:00 p. m.' },
+    { kind: 'holyhour', days: [4], time: '6:00 – 7:00 p. m.' },
     { kind: 'confession', days: [4], time: '5:00 – 5:45 p. m.' },
   ] },
   { name: 'Iglesia de ejemplo C', type: 'Parroquia', address: 'Camino de ejemplo 300', entries: [
@@ -30,7 +30,8 @@ const DEMO: Church[] = [
 const KINDS: { id: Kind; label: string; hint: string }[] = [
   { id: 'mass', label: 'Misas', hint: 'Horarios por día, de precepto y entre semana' },
   { id: 'confession', label: 'Confesiones', hint: 'Días y horas de cada iglesia' },
-  { id: 'adoration', label: 'Adoración y horas santas', hint: 'Exposición del Santísimo' },
+  { id: 'adoration', label: 'Adoración eucarística', hint: 'Exposición del Santísimo' },
+  { id: 'holyhour', label: 'Hora santa', hint: 'Oración dirigida ante el Santísimo' },
 ]
 const WHEN = [
   { id: 'any', label: 'Cualquier día' },

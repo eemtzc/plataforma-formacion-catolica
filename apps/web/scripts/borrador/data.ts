@@ -34,7 +34,7 @@ C Sab 4:30p
   'Blessed Sacrament': `
 M Sab 5p pre n:"Misa de anticipación" r:"El texto no dice el idioma de la misa del sábado."
 M Dom 8a/es,10a/en,12p/en,2p/es
-A Vie 5p-8p n:"Hora santa todos los viernes"
+H Vie 5p-8p n:"Hora santa todos los viernes"
 A Vie 5p-6p f=U n:"Último viernes del mes; seguida de Misa de unción (bilingüe)" r:"Falta la hora de la Misa de unción."
 M Lun,Mie,Vie 8:15a/en
 M Mar,Jue 8:15a/es
@@ -62,7 +62,7 @@ C Mie,Sab 4p-5:30p
 `,
   'Cristo Rey': `
 M Lun-Vie 7:30a/es
-A Jue 5p n:"Hora santa (en español)"
+H Jue 5p n:"Hora santa (en español)"
 C Sab 4p
 M Sab 5p/es
 M Dom 8a/es,10a/en,12p/bi
@@ -104,7 +104,7 @@ M Dom 8a,10a,12p L=la
 M Lun 7a,12:05p L=la
 M Mar,Mie 7a L=la
 M Jue 12:05p,6:30p L=la
-A Jue - n:"Hora santa después de la misa de las 6:30 p. m." r:"Falta la hora de la hora santa."
+H Jue - n:"Hora santa después de la misa de las 6:30 p. m." r:"Falta la hora de la hora santa."
 M Vie 12:05p,6:30p L=la
 A Vie - f=1 n:"Exposición del Santísimo después de la misa de la tarde" r:"Falta la hora de la exposición."
 M Sab 7:30a,9a L=la
@@ -154,7 +154,7 @@ M Sab 7a/es
 M Sab 6p/es pre n:"Misa anticipada del domingo"
 M Dom 6:30a,8a,11a,12:30p L=es
 M Dom 9:30a/bi r:"El texto dice 'Bilingual: English: 9:30am'. ¿La misa es en inglés o bilingüe?"
-A Jue 7p n:"Hora santa"
+H Jue 7p n:"Hora santa"
 O Mar - n:"Pan de San Antonio, después de la misa de las 6:00 p. m." r:"Sin hora propia: sigue a la misa de las 6:00 p. m."
 O Lun-Sab 6:30a n:"Rezo de Laudes"
 `,
@@ -196,8 +196,8 @@ M Dom 10a/en
 M Dom 12p/es
 M Mar,Mie,Vie 8a/es n:"En Delta"
 M Jue 5p/es n:"Misa y hora santa"
-A Jue - n:"Hora santa después de la misa de las 5:00 p. m." r:"Falta la hora de la hora santa."
-A Vie - f=1 n:"Hora santa después de la misa de las 8:00 a. m." r:"Falta la hora de la hora santa."
+H Jue - n:"Hora santa después de la misa de las 5:00 p. m." r:"Falta la hora de la hora santa."
+H Vie - f=1 n:"Hora santa después de la misa de las 8:00 a. m." r:"Falta la hora de la hora santa."
 C Sab 4p cita n:"En Delta; contactar a la parroquia para citas"
 `,
   'Our Lady of the Valley': `
@@ -237,7 +237,7 @@ A Vie - f=1 n:"Exposición del Santísimo después de la misa de la mañana" r:"
 M Sab 4:15p/es
 M Dom 8:30a/en,10a/es,12p/en
 M Lun,Mie,Jue,Vie 8:15a/es
-A Jue 6p-7p n:"Hora santa"
+H Jue 6p-7p n:"Hora santa"
 C Sab 2:30p-3:30p
 `,
   'San Elceario - San Elizario Mission': `
@@ -256,7 +256,7 @@ M Dom 8a/es,10a/en,12p/es
   'San Juan Bautista': `
 M Lun-Vie 8a
 M Dom 8a,12:30p L=es
-A Jue 6p n:"Hora santa"
+H Jue 6p n:"Hora santa"
 C Jue 5p-6p
 A Vie 9a-12p f=1 n:"Exposición del Santísimo"
 `,

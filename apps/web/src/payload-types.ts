@@ -135,7 +135,6 @@ export interface User {
   id: number;
   role: 'admin' | 'editor' | 'author' | 'reviewer';
   totpSecret?: string | null;
-  hasTotp?: boolean | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -383,7 +382,7 @@ export interface Church {
    */
   schedules?:
     | {
-        kind: 'MASS' | 'CONFESSION' | 'ADORATION' | 'OTHER';
+        kind: 'MASS' | 'CONFESSION' | 'ADORATION' | 'HOLY_HOUR' | 'OTHER';
         days?: ('SUN' | 'MON' | 'TUE' | 'WED' | 'THU' | 'FRI' | 'SAT')[] | null;
         frequency?: ('ALL' | 'FIRST' | 'SECOND' | 'THIRD' | 'FOURTH' | 'LAST') | null;
         startTime?: string | null;
@@ -555,7 +554,6 @@ export interface PayloadMigration {
 export interface UsersSelect<T extends boolean = true> {
   role?: T;
   totpSecret?: T;
-  hasTotp?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;

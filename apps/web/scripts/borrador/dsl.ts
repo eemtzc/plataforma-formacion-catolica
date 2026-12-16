@@ -3,7 +3,7 @@
  *
  *   <TIPO> <días> <horas> [opciones]
  *
- *   TIPO    M = misa · C = confesión · A = adoración/hora santa · O = otro (liturgia, rosario, avisos)
+ *   TIPO    M = misa · C = confesión · A = adoración · H = hora santa · O = otro (liturgia, rosario, avisos)
  *   días    Dom Lun Mar Mie Jue Vie Sab · rangos Lun-Vie · listas Mar,Jue · "-" = sin días (aviso)
  *   horas   8a  8:30a  12p  5:30p  ·  varias: 8a,10a,12p  ·  rango: 4p-5p  ·  idioma por hora: 10a/en  ·  "-" = sin hora
  *   opciones  L=es (idioma por defecto de la línea)  f=1|2|3|4|U (frecuencia en el mes)  cita  pre  n:"nota pública"  r:"motivo de duda"
@@ -18,7 +18,7 @@ export interface DraftRow {
   review: string
 }
 
-const KINDS: Record<string, Kind> = { M: 'MASS', C: 'CONFESSION', A: 'ADORATION', O: 'OTHER' }
+const KINDS: Record<string, Kind> = { M: 'MASS', C: 'CONFESSION', A: 'ADORATION', H: 'HOLY_HOUR', O: 'OTHER' }
 const DAY_CODE: Record<string, Day> = { Dom: 'SUN', Lun: 'MON', Mar: 'TUE', Mie: 'WED', Jue: 'THU', Vie: 'FRI', Sab: 'SAT' }
 const LANG: Record<string, Language> = { es: 'ES', en: 'EN', bi: 'BI', la: 'LA', ot: 'OTHER' }
 const FREQ: Record<string, Frequency> = { '1': 'FIRST', '2': 'SECOND', '3': 'THIRD', '4': 'FOURTH', U: 'LAST' }

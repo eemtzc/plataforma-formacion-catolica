@@ -24,7 +24,7 @@ export interface ScheduleRow {
 
 // ---------- Valores en español de la hoja ----------
 
-export const KIND_SHEET: Record<Kind, string> = { MASS: 'Misa', CONFESSION: 'Confesión', ADORATION: 'Adoración', OTHER: 'Otro' }
+export const KIND_SHEET: Record<Kind, string> = { MASS: 'Misa', CONFESSION: 'Confesión', ADORATION: 'Adoración eucarística', HOLY_HOUR: 'Hora santa', OTHER: 'Otro' }
 export const DAY_SHEET: Record<Day, string> = { SUN: 'Dom', MON: 'Lun', TUE: 'Mar', WED: 'Mie', THU: 'Jue', FRI: 'Vie', SAT: 'Sab' }
 export const FREQ_SHEET: Record<Frequency, string> = { ALL: 'Todos', FIRST: '1.º', SECOND: '2.º', THIRD: '3.º', FOURTH: '4.º', LAST: 'Último' }
 export const LANG_SHEET: Record<Language, string> = { ES: 'Español', EN: 'Inglés', BI: 'Bilingüe', LA: 'Latín', OTHER: 'Otro' }
@@ -32,7 +32,8 @@ export const LANG_SHEET: Record<Language, string> = { ES: 'Español', EN: 'Ingl�
 const KIND_IN: Record<string, Kind> = {
   misa: 'MASS', misas: 'MASS',
   confesion: 'CONFESSION', confesiones: 'CONFESSION', reconciliacion: 'CONFESSION',
-  adoracion: 'ADORATION', 'hora santa': 'ADORATION', exposicion: 'ADORATION',
+  adoracion: 'ADORATION', 'adoracion eucaristica': 'ADORATION', exposicion: 'ADORATION',
+  'hora santa': 'HOLY_HOUR', 'horas santas': 'HOLY_HOUR',
   otro: 'OTHER', otros: 'OTHER',
 }
 const DAY_IN: Record<string, Day> = {
@@ -67,7 +68,7 @@ export class SheetError extends Error {}
 
 export function parseKind(v: string): Kind {
   const k = KIND_IN[key(v)]
-  if (!k) throw new SheetError(`Tipo "${v}" no reconocido (usa Misa, Confesión, Adoración u Otro)`)
+  if (!k) throw new SheetError(`Tipo "${v}" no reconocido (usa Misa, Confesión, Adoración eucarística, Hora santa u Otro)`)
   return k
 }
 

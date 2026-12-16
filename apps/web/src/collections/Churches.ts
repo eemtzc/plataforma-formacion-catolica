@@ -17,11 +17,12 @@ export const ZONE_LABELS: Record<(typeof ZONES)[number], string> = {
   WEST_TEXAS: 'Oeste de Texas',
 }
 
-export const SCHEDULE_KINDS = ['MASS', 'CONFESSION', 'ADORATION', 'OTHER'] as const
+export const SCHEDULE_KINDS = ['MASS', 'CONFESSION', 'ADORATION', 'HOLY_HOUR', 'OTHER'] as const
 export const SCHEDULE_KIND_LABELS: Record<(typeof SCHEDULE_KINDS)[number], string> = {
   MASS: 'Misa',
   CONFESSION: 'Confesión',
-  ADORATION: 'Adoración / hora santa',
+  ADORATION: 'Adoración eucarística',
+  HOLY_HOUR: 'Hora santa',
   OTHER: 'Otro (liturgia, rosario, devociones, avisos)',
 }
 

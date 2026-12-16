@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest'
 import { BORRADOR } from '../../scripts/borrador/data'
 import { parseChurch, parseLine } from '../../scripts/borrador/dsl'
-import { daysText, fromSheetRow, parseDays, parseFrequency, parseTime, rowKey, SheetError, timeText, toSheetCells } from '@/lib/horarios'
+import { daysText, fromSheetRow, parseDays, parseFrequency, parseKind, parseTime, rowKey, SheetError, timeText, toSheetCells } from '@/lib/horarios'
 
 const raw = (o: Partial<Record<string, unknown>> = {}) => ({ church: 'X', kind: 'Misa', days: 'Dom', frequency: 'Todos', start: '08:00', end: '', language: 'Español', precept: 'Sí', byAppointment: '', note: '', review: '', ...o }) as any
 
@@ -149,5 +149,16 @@ describe('agrupar horarios para mostrarlos', () => {
     const notice = g.find((x) => !x.days)!
     expect(notice.note).toBe('Días de precepto: según se anuncie')
     expect(notice.times).toEqual([])
+  })
+})
+
+describe('hora santa es un tipo aparte de adoración', () => {
+  it('H en el borrador y "Hora santa" en la hoja dan HOLY_HOUR; Adoración sigue siendo ADORATION', () => {
+    const [h] = parseLine('X', 'H Jue 6p-7p')
+    expect(h.row.kind).toBe('HOLY_HOUR')
+    expect(parseKind('Hora santa')).toBe('HOLY_HOUR')
+    expect(parseKind('Adoración')).toBe('ADORATION')
+    expect(parseKind('Adoración eucarística')).toBe('ADORATION')
+    expect(parseKind('Exposición')).toBe('ADORATION')
   })
 })

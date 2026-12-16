@@ -10,6 +10,7 @@ import * as migration_20261215_174843_iglesias from './20261215_174843_iglesias'
 import * as migration_20261215_175508_horarios_estructurados from './20261215_175508_horarios_estructurados';
 import * as migration_20261216_143203_oraciones from './20261216_143203_oraciones';
 import * as migration_20261216_153913_foto_oracion from './20261216_153913_foto_oracion';
+import * as migration_20261216_161949_hora_santa from './20261216_161949_hora_santa';
 
 export const migrations = [
   {
@@ -70,6 +71,11 @@ export const migrations = [
   {
     up: migration_20261216_153913_foto_oracion.up,
     down: migration_20261216_153913_foto_oracion.down,
-    name: '20261216_153913_foto_oracion'
+    name: '20261216_153913_foto_oracion',
+  },
+  {
+    up: migration_20261216_161949_hora_santa.up,
+    down: migration_20261216_161949_hora_santa.down,
+    name: '20261216_161949_hora_santa'
   },
 ];
