@@ -158,7 +158,7 @@ describe('hora santa es un tipo aparte de adoración', () => {
     expect(h.row.kind).toBe('HOLY_HOUR')
     expect(parseKind('Hora santa')).toBe('HOLY_HOUR')
     expect(parseKind('Adoración')).toBe('ADORATION')
-    expect(parseKind('Adoración eucarística')).toBe('ADORATION')
+    expect(parseKind('Adoración Eucarística')).toBe('ADORATION')
     expect(parseKind('Exposición')).toBe('ADORATION')
   })
 })

@@ -21,7 +21,7 @@ export const SCHEDULE_KINDS = ['MASS', 'CONFESSION', 'ADORATION', 'HOLY_HOUR', '
 export const SCHEDULE_KIND_LABELS: Record<(typeof SCHEDULE_KINDS)[number], string> = {
   MASS: 'Misa',
   CONFESSION: 'Confesión',
-  ADORATION: 'Adoración eucarística',
+  ADORATION: 'Adoración Eucarística',
   HOLY_HOUR: 'Hora santa',
   OTHER: 'Otro (liturgia, rosario, devociones, avisos)',
 }

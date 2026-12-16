@@ -48,7 +48,7 @@ async function main() {
     ['6. Cada vez que consigas información nueva, actualiza esta hoja (o el Excel de iglesias) y avísame; se vuelve a importar sin duplicar.'],
     [''],
     ['VALORES PERMITIDOS'],
-    ['Tipo: Misa, Confesión, Adoración eucarística (exposición del Santísimo), Hora santa u Otro (liturgia de la Palabra, rosario, devociones, avisos).'],
+    ['Tipo: Misa, Confesión, Adoración Eucarística (exposición del Santísimo), Hora santa u Otro (liturgia de la Palabra, rosario, devociones, avisos).'],
     ['Días: Dom, Lun, Mar, Mie, Jue, Vie, Sab. Varios: "Lun,Mie,Vie". Rango: "Lun-Vie". Vacío = aviso sin día (por ejemplo "Días de precepto: según se anuncie").'],
     ['Frecuencia: Todos (cada semana), 1.º, 2.º, 3.º, 4.º o Último (del mes). Ejemplo: Vie + 1.º = primer viernes del mes.'],
     ['Hora inicio / Hora fin: formato de 24 horas, por ejemplo 08:30 o 17:00. También se acepta "5:00 pm". La hora fin es opcional.'],
@@ -111,7 +111,7 @@ async function main() {
   const dv = (col: string, list: string) => {
     for (let r = 2; r <= total + 200; r++) ws.getCell(`${col}${r}`).dataValidation = { type: 'list', allowBlank: true, formulae: [`"${list}"`] }
   }
-  dv('B', 'Misa,Confesión,Adoración eucarística,Hora santa,Otro')
+  dv('B', 'Misa,Confesión,Adoración Eucarística,Hora santa,Otro')
   dv('D', 'Todos,1.º,2.º,3.º,4.º,Último')
   dv('G', 'Español,Inglés,Bilingüe,Latín,Otro')
   dv('H', 'Sí')

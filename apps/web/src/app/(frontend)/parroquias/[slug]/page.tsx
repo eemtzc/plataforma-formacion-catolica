@@ -39,7 +39,7 @@ export default async function ChurchPage({ params }: Props) {
     byAppointment: Boolean(r.byAppointment),
     note: r.note ?? undefined,
   }))
-  const SECTION_TITLE = { MASS: 'Misas', CONFESSION: 'Confesiones', ADORATION: 'Adoración eucarística', HOLY_HOUR: 'Hora santa', OTHER: 'Otros avisos y devociones' } as const
+  const SECTION_TITLE = { MASS: 'Misas', CONFESSION: 'Confesiones', ADORATION: 'Adoración Eucarística', HOLY_HOUR: 'Hora santa', OTHER: 'Otros avisos y devociones' } as const
   const sections = SCHEDULE_KINDS.map((k) => ({ kind: k, groups: groupSchedules(rows.filter((r) => r.kind === k)) })).filter((s) => s.groups.length > 0)
   const verified = c.lastVerifiedAt ? new Intl.DateTimeFormat('es-MX', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(c.lastVerifiedAt)) : null
 

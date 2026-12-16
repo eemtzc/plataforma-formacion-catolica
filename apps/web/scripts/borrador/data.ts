@@ -89,7 +89,7 @@ C Sab 4p-4:50p
 M Sab 5:15p/en pre n:"Misa anticipada"
 M Dom 10:30a/es
 C Sab 4:45p n:"30 minutos antes de la misa de las 5:15 p. m." r:"Hora calculada a partir de '30 minutos antes de la misa de 5:15'."
-A Vie 3p f=1 n:"Adoración eucarística"
+A Vie 3p f=1 n:"Adoración Eucarística"
 `,
   'Holy Spirit': `
 M Lun-Vie 8a/bi r:"Dice misa diaria de lunes a viernes a las 8:00 y también 'Tues. Liturgy 8:00am'. ¿El martes es liturgia en lugar de misa?"
