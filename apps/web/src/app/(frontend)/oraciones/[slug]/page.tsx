@@ -53,7 +53,7 @@ export default async function PrayerPage({ params }: Props) {
         </section>
         <section className="bg-ivory py-12">
           <div className="mx-auto max-w-6xl px-4">
-            <div className="max-w-[60ch] space-y-5 font-display text-2xl leading-relaxed text-ink md:text-3xl [&_strong]:font-bold">
+            <div className="max-w-[60ch] space-y-5 font-display text-2xl leading-relaxed text-ink md:text-3xl [&_p]:whitespace-pre-line [&_strong]:font-bold">
               <ReactMarkdown>{p.body}</ReactMarkdown>
             </div>
             <p className="mt-12 max-w-[68ch] border-t border-marian/20 pt-4 text-sm text-charcoal/80">

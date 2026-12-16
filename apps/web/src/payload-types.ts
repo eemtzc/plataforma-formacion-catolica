@@ -135,6 +135,7 @@ export interface User {
   id: number;
   role: 'admin' | 'editor' | 'author' | 'reviewer';
   totpSecret?: string | null;
+  hasTotp?: boolean | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -433,7 +434,7 @@ export interface Prayer {
    */
   image?: (number | null) | Media;
   /**
-   * Una línea en blanco separa los párrafos. Para saltos de línea dentro de un párrafo, termina la línea con dos espacios.
+   * Cada Enter se respeta como salto de línea. Una línea en blanco separa las estrofas.
    */
   body: string;
   /**
@@ -554,6 +555,7 @@ export interface PayloadMigration {
 export interface UsersSelect<T extends boolean = true> {
   role?: T;
   totpSecret?: T;
+  hasTotp?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
