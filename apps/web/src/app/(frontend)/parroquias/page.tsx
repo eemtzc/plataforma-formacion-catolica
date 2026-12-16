@@ -2,14 +2,14 @@ import Link from 'next/link'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { CHURCH_TYPE_LABELS, ZONE_LABELS } from '@/collections/Churches'
-import { directionsUrl, listChurches, telHref } from '@/lib/churches'
+import { directionsUrl, listChurches, listCities, telHref } from '@/lib/churches'
 import { SiteFooter } from '@/components/site/Footer'
 import { SiteHeader } from '@/components/site/Header'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Encuentra tu parroquia · Hagamos Oración' }
 
-type Props = { searchParams: Promise<{ q?: string; tipo?: string; zona?: string }> }
+type Props = { searchParams: Promise<{ q?: string; tipo?: string; zona?: string; ciudad?: string }> }
 
 const field = 'w-full rounded border-2 border-marian/40 bg-white px-4 py-3 text-marian'
 
@@ -17,7 +17,8 @@ export default async function ParroquiasPage({ searchParams }: Props) {
   const sp = await searchParams
   const payload = await getPayload({ config: await config })
   const { churches, showsHidden } = await listChurches(payload, sp)
-  const filtered = Boolean(sp.q || sp.tipo || sp.zona)
+  const cities = await listCities(payload)
+  const filtered = Boolean(sp.q || sp.tipo || sp.zona || sp.ciudad)
 
   return (
     <>
@@ -33,7 +34,7 @@ export default async function ParroquiasPage({ searchParams }: Props) {
 
         <section className="bg-ivory py-10">
           <div className="mx-auto max-w-6xl px-4">
-            <form method="get" className="grid gap-4 md:grid-cols-[2fr_1fr_1fr_auto] md:items-end" role="search" aria-label="Buscar iglesias">
+            <form method="get" className="grid gap-4 md:grid-cols-[2fr_1fr_1fr_1fr_auto] md:items-end" role="search" aria-label="Buscar iglesias">
               <div>
                 <label htmlFor="q" className="eyebrow mb-2 block text-gold-text">Nombre, ciudad o calle</label>
                 <input id="q" name="q" defaultValue={sp.q ?? ''} className={field} placeholder="Por ejemplo: Guadalupe, Socorro" />
@@ -43,6 +44,13 @@ export default async function ParroquiasPage({ searchParams }: Props) {
                 <select id="tipo" name="tipo" defaultValue={sp.tipo ?? ''} className={field}>
                   <option value="">Todos</option>
                   {Object.entries(CHURCH_TYPE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="ciudad" className="eyebrow mb-2 block text-gold-text">Ciudad</label>
+                <select id="ciudad" name="ciudad" defaultValue={sp.ciudad ?? ''} className={field}>
+                  <option value="">Todas</option>
+                  {cities.map((c) => <option key={c} value={c}>{c}</option>)}
                 </select>
               </div>
               <div>
