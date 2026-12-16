@@ -176,7 +176,7 @@ export function ChurchFinder({ churches, todayDow, total }: { churches: FinderCh
             {c.tel && c.phone && (
               <p className="text-sm"><a href={c.tel} className="font-semibold text-marian underline">{c.phone}</a></p>
             )}
-            <ul className="mt-3 min-h-40 space-y-2">
+            <ul className="mt-3 space-y-2">
               {c.groups.map((g, i) => (
                 <li key={i}>
                   <p className="font-semibold text-marian first-letter:uppercase">{g.days || 'Aviso'}</p>
@@ -195,7 +195,7 @@ export function ChurchFinder({ churches, todayDow, total }: { churches: FinderCh
               ))}
               {c.more > 0 && <li className="text-sm font-semibold text-marian">y {c.more} {c.more === 1 ? 'horario más' : 'horarios más'}</li>}
             </ul>
-            <div className="mt-auto flex flex-wrap gap-2 pt-4">
+            <div className="mt-auto flex flex-wrap gap-2 pt-3">
               <Link href={`/parroquias/${c.slug}`} className="rounded bg-marian px-4 py-2 text-sm font-bold text-ivory hover:bg-ink">Ver todos los horarios</Link>
               {c.directions && (
                 <a href={c.directions} target="_blank" rel="noopener noreferrer" className="rounded border-2 border-marian px-4 py-2 text-sm font-semibold text-marian hover:bg-marian hover:text-ivory">
