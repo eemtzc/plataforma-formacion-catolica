@@ -1,0 +1,6 @@
+{
+  "01-01": { "archivo": "madonna.jpg", "posicion": "centre", "zoom": 1.2, "ajuste": "contain", "circulo": true, "obra": "Madonna della Seggiola", "autor": "Rafael", "commons": "File:Raphael Madonna della seggiola.jpg" },
+  "01-03": { "archivo": "magos.jpg", "posicion": "centre", "obra": "La adoración de los Magos (retablo Zanobi)", "autor": "Sandro Botticelli", "commons": "File:Botticelli - Adoration of the Magi (Zanobi Altar) - Uffizi.jpg" },
+  "01-10": { "archivo": "bautismo.jpg", "posicion": "centre", "zoom": 1.2, "obra": "El bautismo de Cristo", "autor": "Piero della Francesca", "commons": "File:Piero della Francesca - Baptism of Christ - WGA17595.jpg" },
+  "01-25": { "archivo": "pablo.jpg", "posicion": "centre", "ajuste": "contain", "obra": "La conversión de san Pablo", "autor": "Caravaggio", "commons": "File:The Conversion of Saint Paul-Caravaggio (c. 1600-1).jpg" }
+}
