@@ -70,7 +70,7 @@ export default async function HomePage({ searchParams }: Props) {
           }
         }),
     }))
-    .filter((c) => c.entries.length > 0)
+    .map((c) => ({ ...c, hasHours: c.entries.length > 0 }))
 
   return (
     <>

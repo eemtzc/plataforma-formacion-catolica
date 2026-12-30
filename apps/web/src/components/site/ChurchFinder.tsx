@@ -26,6 +26,7 @@ export type FinderChurch = {
   tel?: string
   directions?: string
   entries: FinderEntry[]
+  hasHours: boolean // true si la iglesia ya tiene horarios estructurados
 }
 
 const KINDS: { id: Kind; label: string; hint: string }[] = [
@@ -72,9 +73,13 @@ export function ChurchFinder({ churches, todayDow, total }: { churches: FinderCh
 
   const dayFilter = when === 'today' ? todayDow : when === 'tomorrow' ? (todayDow + 1) % 7 : when === 'sunday' ? 0 : null
 
+  const matchesQuery = (c: FinderChurch) => !q.trim() || norm(`${c.name} ${c.city ?? ''}`).includes(norm(q))
+  const pending = useMemo(() => churches.filter((c) => !c.hasHours && matchesQuery(c)), [churches, q]) // eslint-disable-line react-hooks/exhaustive-deps
+
   const results = useMemo(
     () =>
       churches
+        .filter((c) => c.hasHours)
         .filter((c) => !q.trim() || norm(`${c.name} ${c.city ?? ''}`).includes(norm(q)))
         .map((c) => {
           const hits = c.entries.filter(
@@ -154,8 +159,7 @@ export function ChurchFinder({ churches, todayDow, total }: { churches: FinderCh
       </div>
 
       <p className="mt-8 rounded border-2 border-dashed border-gold-text px-4 py-3 text-sm text-charcoal" role="note">
-        Por ahora aparecen {churches.length === 1 ? 'la iglesia con horarios ya actualizados' : `las ${churches.length} iglesias con horarios ya actualizados`} (de {total} registradas). Las demás se suman conforme se verifica su información.{' '}
-        <Link href="/parroquias" className="font-semibold text-marian underline">Ver todas las iglesias</Link>
+        Los horarios se buscan entre las {churches.filter((c) => c.hasHours).length} iglesias con información ya verificada, de {total} registradas. Las demás aparecen abajo y se suman a la búsqueda conforme se verifica su información.
       </p>
 
       <h3 className="mt-6 font-display text-2xl font-bold text-marian" aria-live="polite">
@@ -206,6 +210,33 @@ export function ChurchFinder({ churches, todayDow, total }: { churches: FinderCh
           </li>
         ))}
       </ul>
+
+      {pending.length > 0 && (
+        <details className="mt-10 border-t-2 border-marian/20 pt-6" open={Boolean(q.trim())}>
+          <summary className="cursor-pointer font-display text-2xl font-bold text-marian">
+            Iglesias con horarios por verificar ({pending.length})
+          </summary>
+          <p className="mt-2 max-w-2xl text-charcoal/85">Todavía no tenemos sus horarios confirmados. Llama a la oficina o consulta su ficha.</p>
+          <ul className="mt-4 grid gap-x-8 gap-y-3 md:grid-cols-2 lg:grid-cols-3">
+            {pending.map((c) => (
+              <li key={c.id} className="border-b border-marian/15 pb-3">
+                <p className="text-sm text-gold-text">{c.typeLabel}{c.city ? `, ${c.city}` : ''}</p>
+                <p className="font-display text-xl font-bold leading-tight text-marian">
+                  <Link href={`/parroquias/${c.slug}`} className="underline-offset-4 hover:underline">{c.name}</Link>
+                </p>
+                <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                  {c.tel && c.phone && <a href={c.tel} className="font-semibold text-marian underline">{c.phone}</a>}
+                  {c.directions && (
+                    <a href={c.directions} target="_blank" rel="noopener noreferrer" className="font-semibold text-marian underline">
+                      Cómo llegar<span className="sr-only"> (se abre en otra pestaña)</span>
+                    </a>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   )
 }
