@@ -19,7 +19,7 @@ export function LiturgicalSection({ today, sunday, celebrations, showHint }: { t
 
   return (
     <section id="liturgia" aria-labelledby="liturgia-titulo" className="bg-marian text-ivory">
-      <div className="mx-auto grid max-w-6xl px-4 pt-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="mx-auto grid max-w-6xl px-4 pb-10 pt-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {/* Faceta del color litúrgico */}
         <div className="relative isolate flex min-h-[19rem] items-end overflow-hidden p-8 md:p-10" style={{ background: fill.bg, color: fill.fg }}>
           <FacetPattern className="absolute inset-0 -z-10 h-full w-full" />
@@ -43,25 +43,6 @@ export function LiturgicalSection({ today, sunday, celebrations, showHint }: { t
           <h3 className="rise font-display text-4xl font-bold leading-tight md:text-5xl" style={{ ['--i' as string]: 2 }}>
             {day.title}
           </h3>
-          {(precept || celebrations.length > 0 || showHint) && (
-            <div className="rise max-w-[56ch] space-y-3 border-l-4 border-gold pl-5" style={{ ['--i' as string]: 3 }}>
-              {precept && (
-                <p className="inline-block rounded bg-gold-bright px-3 py-1 font-bold text-ink">
-                  Hoy es día de precepto{sunday ? ': domingo' : ''}
-                </p>
-              )}
-              {celebrations.map((c) => (
-                <div key={c.id}>
-                  <p className="text-sm font-semibold text-gold-bright">{CELEBRATION_RANK_LABELS[c.rank]}</p>
-                  <p className="font-display text-3xl font-bold leading-tight">{c.title}</p>
-                  {c.description && <p className="mt-1 text-lg leading-7 text-ivory/90">{c.description}</p>}
-                </div>
-              ))}
-              {showHint && celebrations.length === 0 && (
-                <p className="text-sm text-ivory/75">Vista de trabajo: aquí aparecerá el santo o la fiesta de hoy cuando lo agregues en el panel, en «Celebraciones del día».</p>
-              )}
-            </div>
-          )}
           <ul className="rise flex flex-wrap gap-3" style={{ ['--i' as string]: 3 }}>
             <li className="rounded border-2 border-gold px-3 py-1 font-semibold">Ciclo dominical {day.sundayCycle}</li>
             <li className={`rounded border-2 px-3 py-1 font-semibold ${day.ferialApplies ? 'border-gold' : 'border-gold/50 text-ivory/80'}`}>
@@ -80,9 +61,40 @@ export function LiturgicalSection({ today, sunday, celebrations, showHint }: { t
         </div>
       </div>
 
+
+      {/* La misa de hoy: franja clara propia, separada del año litúrgico */}
+      {(precept || celebrations.length > 0 || showHint) && (
+        <div className="paper-grain bg-ivory text-charcoal">
+          <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
+            <div>
+              <h3 className="font-display text-4xl font-bold leading-tight text-marian">La misa de hoy</h3>
+              {precept ? (
+                <p className="mt-4 inline-block rounded bg-marian px-4 py-2 font-bold text-ivory">
+                  Misa de precepto{sunday ? ': es domingo' : ''}
+                </p>
+              ) : (
+                celebrations.length > 0 && <p className="mt-4 text-lg text-charcoal/85">Hoy no es día de precepto.</p>
+              )}
+            </div>
+            <div className="space-y-5">
+              {celebrations.map((c) => (
+                <div key={c.id} className="border-l-4 border-gold pl-5">
+                  <p className="text-base font-semibold text-gold-text">{CELEBRATION_RANK_LABELS[c.rank]}</p>
+                  <p className="font-display text-3xl font-bold leading-tight text-marian md:text-4xl">{c.title}</p>
+                  {c.description && <p className="mt-2 max-w-[60ch] text-lg leading-7">{c.description}</p>}
+                </div>
+              ))}
+              {showHint && celebrations.length === 0 && (
+                <p className="rounded border-2 border-dashed border-gold-text px-4 py-3 text-sm">Vista de trabajo: aquí aparecerá el santo o la fiesta de hoy cuando lo agregues en el panel, en «Celebraciones del día».</p>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* El año completo */}
-      <div>
-        <div className="mx-auto max-w-6xl px-4 pb-10 pt-20">
+      <div className="bg-ink">
+        <div className="mx-auto max-w-6xl px-4 pb-12 pt-14">
           <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="font-display text-3xl font-bold">El año litúrgico {yearLabel}</h3>
             <p className="text-sm text-ivory/75">Se calcula automáticamente. Aún no incluye fiestas de santos.</p>
