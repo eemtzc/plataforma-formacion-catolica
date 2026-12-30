@@ -1,0 +1,195 @@
+# Calendario Romano General, transcrito del Misal Romano Diario (págs. XXIII a XXVIII).
+# Formato: MES-DÍA | rango | título.  Rango: S solemnidad, F fiesta, M memoria, O memoria opcional, X otra.
+# Sin etiqueta en el misal = memoria opcional (O).
+01-02|M|San Basilio Magno y San Gregorio Nacianzeno, obispos y doctores de la Iglesia
+01-07|O|San Raimundo de Peñafort, presbítero
+01-13|O|San Hilario, obispo y doctor de la Iglesia
+01-17|M|San Antonio, abad
+01-20|O|San Fabián, Papa y mártir
+01-20|O|San Sebastián, mártir
+01-21|M|Santa Inés, virgen y mártir
+01-22|O|San Vicente, diácono y mártir
+01-24|M|San Francisco de Sales, obispo y doctor de la Iglesia
+01-25|F|La Conversión de San Pablo, apóstol
+01-26|M|San Timoteo y San Tito, obispos
+01-27|O|Santa Ángela de Mérici, virgen
+01-28|M|Santo Tomás de Aquino, presbítero y doctor de la Iglesia
+01-31|M|San Juan Bosco, presbítero
+02-02|F|La Presentación del Señor
+02-03|O|San Blas, obispo y mártir
+02-03|O|San Oscar, obispo
+02-05|M|Santa Águeda, virgen y mártir
+02-06|M|San Pablo Miki y compañeros, mártires
+02-08|O|San Jerónimo Emiliano
+02-10|M|Santa Escolástica, virgen
+02-11|O|Nuestra Señora de Lourdes
+02-14|M|San Cirilo, monje, y San Metodio, obispo
+02-17|O|Los Siete Santos Fundadores de la Orden de los Siervos de la Virgen María
+02-21|O|San Pedro Damián, obispo y doctor de la Iglesia
+02-22|F|La Cátedra de San Pedro, apóstol
+02-23|M|San Policarpo, obispo y mártir
+03-04|O|San Casimiro
+03-07|M|Santa Perpetua y Santa Felicidad, mártires
+03-08|O|San Juan de Dios, religioso
+03-09|O|Santa Francisca Romana, religiosa
+03-17|O|San Patricio, obispo
+03-18|O|San Cirilo de Jerusalén, obispo y doctor de la Iglesia
+03-19|S|San José, esposo de la Virgen María
+03-23|O|Santo Toribio de Mogrovejo, obispo
+03-25|S|La Anunciación del Señor
+04-02|O|San Francisco de Paula, ermitaño
+04-04|O|San Isidoro, obispo y doctor de la Iglesia
+04-05|O|San Vicente Ferrer, presbítero
+04-07|M|San Juan Bautista de la Salle, presbítero
+04-11|M|San Estanislao, obispo y mártir
+04-13|O|San Martín I, Papa y mártir
+04-21|O|San Anselmo, obispo y doctor de la Iglesia
+04-23|O|San Jorge, mártir
+04-24|O|San Fidel de Sigmaringa, presbítero y mártir
+04-25|F|San Marcos, evangelista
+04-28|O|San Pedro Chanel, presbítero y mártir
+04-29|M|Santa Catalina de Siena, virgen y doctora de la Iglesia
+04-30|O|San Pío V, Papa
+05-01|M|San José, obrero
+05-02|M|San Atanasio, obispo y doctor de la Iglesia
+05-03|F|Santos Felipe y Santiago, apóstoles
+05-12|O|San Nereo y San Aquiles, mártires
+05-12|O|San Pancracio, mártir
+05-14|F|San Matías, apóstol
+05-18|O|San Juan I, Papa y mártir
+05-20|O|San Bernardino de Siena, presbítero
+05-25|O|San Beda el Venerable, presbítero y doctor de la Iglesia
+05-25|O|San Gregorio VII, Papa
+05-25|O|Santa María Magdalena de Pazzi, virgen
+05-26|M|San Felipe Neri, presbítero
+05-27|O|San Agustín de Canterbury, obispo
+05-31|F|La Visitación de la Santísima Virgen María
+06-01|M|San Justino, mártir
+06-02|O|San Marcelino y San Pedro, mártires
+06-03|M|San Carlos Lwanga y compañeros, mártires
+06-05|M|San Bonifacio, obispo y mártir
+06-06|O|San Norberto, obispo
+06-09|O|San Efrén, diácono y doctor de la Iglesia
+06-11|M|San Bernabé, apóstol
+06-13|M|San Antonio de Padua, presbítero y doctor de la Iglesia
+06-19|O|San Romualdo, abad
+06-21|M|San Luis Gonzaga, religioso
+06-22|O|San Paulino de Nola, obispo
+06-22|O|San Juan Fisher, obispo, y Santo Tomás Moro, mártires
+06-24|S|La Natividad de San Juan Bautista
+06-27|O|San Cirilo de Alejandría, obispo y doctor de la Iglesia
+06-28|M|San Ireneo, obispo y mártir
+06-29|S|San Pedro y San Pablo, apóstoles
+06-30|O|Los Primeros Santos Mártires de la Iglesia Romana
+07-03|F|Santo Tomás, apóstol
+07-04|O|Santa Isabel de Portugal
+07-05|O|San Antonio María Zacarías, presbítero
+07-06|O|Santa María Goretti, virgen y mártir
+07-11|M|San Benito, abad
+07-13|O|San Enrique
+07-14|O|San Camilo de Lelis, presbítero
+07-15|M|San Buenaventura, obispo y doctor de la Iglesia
+07-16|O|Nuestra Señora del Carmen
+07-21|O|San Lorenzo de Brindisi, presbítero y doctor de la Iglesia
+07-22|M|Santa María Magdalena
+07-23|O|Santa Brígida, religiosa
+07-25|F|Santiago, apóstol
+07-26|M|San Joaquín y Santa Ana, padres de la Virgen María
+07-29|M|Santa Marta
+07-30|O|San Pedro Crisólogo, obispo y doctor de la Iglesia
+07-31|M|San Ignacio de Loyola, presbítero
+08-01|M|San Alfonso María de Ligorio, obispo y doctor de la Iglesia
+08-02|O|San Eusebio de Vercelli, obispo
+08-04|M|San Juan María Vianney, presbítero
+08-05|O|La Dedicación de la Basílica de Santa María la Mayor
+08-06|F|La Transfiguración del Señor
+08-07|O|San Sixto II, Papa, y compañeros, mártires
+08-07|O|San Cayetano, presbítero
+08-08|M|Santo Domingo, presbítero
+08-10|F|San Lorenzo, diácono y mártir
+08-11|M|Santa Clara, virgen
+08-13|O|San Ponciano, Papa, y San Hipólito, presbítero, mártires
+08-14|M|San Maximiliano María Kolbe, presbítero y mártir
+08-15|S|La Asunción de la Santísima Virgen María
+08-16|O|San Esteban de Hungría
+08-19|O|San Juan Eudes, presbítero
+08-20|M|San Bernardo, abad y doctor de la Iglesia
+08-21|M|San Pío X, Papa
+08-22|M|Nuestra Señora María Reina
+08-23|O|Santa Rosa de Lima, virgen
+08-24|F|San Bartolomé, apóstol
+08-25|O|San Luis de Francia
+08-25|O|San José de Calasanz, presbítero
+08-27|M|Santa Mónica
+08-28|M|San Agustín, obispo y doctor de la Iglesia
+08-29|M|El Martirio de San Juan Bautista
+09-03|M|San Gregorio Magno, Papa y doctor de la Iglesia
+09-08|F|La Natividad de la Santísima Virgen María
+09-13|M|San Juan Crisóstomo, obispo y doctor de la Iglesia
+09-14|F|La Exaltación de la Santa Cruz
+09-15|M|Nuestra Señora, la Virgen de los Dolores
+09-16|M|San Cornelio, Papa, y San Cipriano, obispo, mártires
+09-17|O|San Roberto Belarmino, obispo y doctor de la Iglesia
+09-19|O|San Jenaro, obispo y mártir
+09-20|M|San Andrés Kim Taegon, presbítero, y San Pablo Chong Hasang y compañeros, mártires
+09-21|F|San Mateo, apóstol y evangelista
+09-26|O|San Cosme y San Damián, mártires
+09-27|M|San Vicente de Paúl, presbítero
+09-28|O|San Wenceslao, mártir
+09-28|O|San Lorenzo Ruiz y compañeros, mártires
+09-29|F|Santos Arcángeles Miguel, Gabriel y Rafael
+09-30|M|San Jerónimo, presbítero y doctor de la Iglesia
+10-01|M|Santa Teresa del Niño Jesús, virgen
+10-02|M|Santos Ángeles Custodios
+10-04|M|San Francisco de Asís, religioso
+10-06|O|San Bruno, presbítero
+10-07|M|Nuestra Señora la Virgen del Rosario
+10-09|O|San Dionisio, obispo, y compañeros, mártires
+10-09|O|San Juan Leonardi, presbítero
+10-14|O|San Calixto I, Papa y mártir
+10-15|M|Santa Teresa de Jesús, virgen y doctora de la Iglesia
+10-16|O|Santa Eduvigis, religiosa
+10-16|O|Santa Margarita María Alacoque, virgen
+10-17|M|San Ignacio de Antioquía, obispo y mártir
+10-18|F|San Lucas, evangelista
+10-19|O|San Isaac Jogues y San Juan de Brébeuf, presbíteros, y compañeros, mártires
+10-19|O|San Pablo de la Cruz, presbítero
+10-23|O|San Juan de Capistrano, presbítero
+10-24|O|San Antonio María Claret, obispo
+10-28|F|San Simón y San Judas, apóstoles
+11-01|S|Todos los Santos
+11-02|X|Conmemoración de todos los Fieles Difuntos
+11-03|O|San Martín de Porres, religioso
+11-04|M|San Carlos Borromeo, obispo
+11-09|F|La Dedicación de la Basílica de Letrán
+11-10|M|San León Magno, Papa y doctor de la Iglesia
+11-11|M|San Martín de Tours, obispo
+11-12|M|San Josafat, obispo y mártir
+11-15|O|San Alberto Magno, obispo y doctor de la Iglesia
+11-16|O|Santa Margarita de Escocia
+11-16|O|Santa Gertrudis, virgen
+11-17|M|Santa Isabel de Hungría, religiosa
+11-18|O|La Dedicación de las Basílicas de San Pedro y San Pablo, apóstoles
+11-21|M|La Presentación de la Santísima Virgen María
+11-22|M|Santa Cecilia, virgen y mártir
+11-23|O|San Clemente I, Papa y mártir
+11-23|O|San Columbano, abad
+11-24|M|San Andrés Dung-Lac, presbítero, y compañeros, mártires
+11-25|O|Santa Catalina de Alejandría, virgen y mártir
+11-30|F|San Andrés, apóstol
+12-03|M|San Francisco Javier, presbítero
+12-04|O|San Juan Damasceno, presbítero y doctor de la Iglesia
+12-06|O|San Nicolás, obispo
+12-07|M|San Ambrosio, obispo y doctor de la Iglesia
+12-08|S|La Inmaculada Concepción de la Santísima Virgen María
+12-11|O|San Dámaso I, Papa
+12-12|O|Santa Juana Francisca de Chantal, religiosa
+12-13|M|Santa Lucía, virgen y mártir
+12-14|M|San Juan de la Cruz, presbítero y doctor de la Iglesia
+12-21|O|San Pedro Canisio, presbítero y doctor de la Iglesia
+12-23|O|San Juan de Kanty, presbítero
+12-25|S|La Natividad de Nuestro Señor
+12-26|F|San Esteban, protomártir
+12-27|F|San Juan, apóstol y evangelista
+12-28|F|Los Santos Inocentes, mártires
+12-31|O|San Silvestre I, Papa y mártir

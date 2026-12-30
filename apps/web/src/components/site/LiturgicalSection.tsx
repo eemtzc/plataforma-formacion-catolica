@@ -97,7 +97,7 @@ export function LiturgicalSection({ today, sunday, celebrations, showHint }: { t
         <div className="mx-auto max-w-6xl px-4 pb-12 pt-14">
           <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="font-display text-3xl font-bold">El año litúrgico {yearLabel}</h3>
-            <p className="text-sm text-ivory/75">Se calcula automáticamente. Aún no incluye fiestas de santos.</p>
+            <p className="text-sm text-ivory/75">Se calcula automáticamente. Las fiestas de los santos se ven en «La misa de hoy».</p>
           </div>
           <YearStrip spans={spans} today={today} />
 
