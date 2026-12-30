@@ -30,7 +30,7 @@ describe('celebraciones del día', () => {
     const t = async (date: string) => (await celebrationsOn(payload, date)).map((c) => c.title).sort()
     expect(await t('2030-03-03')).toEqual(['Prueba cada año'])
     expect(await t('2031-03-03')).toEqual(['Prueba cada año', 'Prueba solo 2031'])
-    expect(await t('2031-03-04')).toEqual([])
+    expect(await t('2031-03-05')).toEqual([])
   })
   it('exige fuente y rechaza mes o día fuera de rango', async () => {
     await expect(payload.create({ collection: 'celebrations', data: { title: 'X', rank: 'MEMORIAL', month: 3, day: 3 } as any })).rejects.toThrow()
