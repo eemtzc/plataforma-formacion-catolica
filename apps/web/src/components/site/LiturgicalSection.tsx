@@ -16,6 +16,9 @@ export function LiturgicalSection({ today, sunday, celebrations, showHint }: { t
   const yearLabel = `${ly}–${ly + 1}`
   const cycleLabel = `Ciclo ${day.sundayCycle}`
   const precept = sunday || celebrations.some((c) => c.precept)
+  const [, mm, dd] = today.split('-').map(Number)
+  // En Cuaresma y del 17 al 24 de diciembre las memorias solo se pueden conmemorar.
+  const commemorateOnly = !sunday && (day.season === 'LENT' || (day.season === 'ADVENT' && mm === 12 && dd >= 17 && dd <= 24))
 
   return (
     <section id="liturgia" aria-labelledby="liturgia-titulo" className="bg-marian text-ivory">
@@ -63,7 +66,7 @@ export function LiturgicalSection({ today, sunday, celebrations, showHint }: { t
 
 
       {/* La misa de hoy: franja clara propia, separada del año litúrgico */}
-      {(precept || celebrations.length > 0 || showHint) && (
+      {(precept || celebrations.length > 0 || (showHint && !sunday)) && (
         <div className="paper-grain bg-ivory text-charcoal">
           <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
             <div>
@@ -79,12 +82,12 @@ export function LiturgicalSection({ today, sunday, celebrations, showHint }: { t
             <div className="space-y-5">
               {celebrations.map((c) => (
                 <div key={c.id} className="border-l-4 border-gold pl-5">
-                  <p className="text-base font-semibold text-gold-text">{CELEBRATION_RANK_LABELS[c.rank]}</p>
+                  <p className="text-base font-semibold text-gold-text">{commemorateOnly && (c.rank === 'MEMORIAL' || c.rank === 'OPTIONAL_MEMORIAL') ? 'Conmemoración (no se celebra como memoria en este tiempo)' : CELEBRATION_RANK_LABELS[c.rank]}</p>
                   <p className="font-display text-3xl font-bold leading-tight text-marian md:text-4xl">{c.title}</p>
                   {c.description && <p className="mt-2 max-w-[60ch] text-lg leading-7">{c.description}</p>}
                 </div>
               ))}
-              {showHint && celebrations.length === 0 && (
+              {showHint && !sunday && celebrations.length === 0 && (
                 <p className="rounded border-2 border-dashed border-gold-text px-4 py-3 text-sm">Vista de trabajo: aquí aparecerá el santo o la fiesta de hoy cuando lo agregues en el panel, en «Celebraciones del día».</p>
               )}
             </div>

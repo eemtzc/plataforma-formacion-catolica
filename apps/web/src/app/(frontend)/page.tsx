@@ -4,7 +4,8 @@ import React from 'react'
 import config from '@/payload.config'
 import { getActiveBanners } from '@/lib/banners'
 import { canSeeDrafts } from '@/lib/articles'
-import { celebrationsOn, isSunday } from '@/lib/celebrations'
+import { applyPrecedence, celebrationsOn, isSunday } from '@/lib/celebrations'
+import { dayInfo } from '@/lib/liturgia'
 import { todayInElPaso } from '@/lib/liturgia'
 import { Carousel, type Slide } from '@/components/site/Carousel'
 import { CHURCH_TYPE_LABELS, DAYS, LANGUAGE_LABELS } from '@/collections/Churches'
@@ -29,7 +30,7 @@ export default async function HomePage({ searchParams }: Props) {
 
   const payload = await getPayload({ config: await config })
   const banners = await getActiveBanners(payload, today)
-  const celebrations = await celebrationsOn(payload, today)
+  const celebrations = applyPrecedence(today, await celebrationsOn(payload, today), dayInfo(today).season)
   const slides: Slide[] = banners.map((b) => ({
     id: b.id,
     title: b.title,

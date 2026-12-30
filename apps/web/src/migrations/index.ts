@@ -12,6 +12,7 @@ import * as migration_20261216_143203_oraciones from './20261216_143203_oracione
 import * as migration_20261216_153913_foto_oracion from './20261216_153913_foto_oracion';
 import * as migration_20261216_161949_hora_santa from './20261216_161949_hora_santa';
 import * as migration_20261230_015817_celebraciones from './20261230_015817_celebraciones';
+import * as migration_20261230_024210_dispensa_precepto from './20261230_024210_dispensa_precepto';
 
 export const migrations = [
   {
@@ -82,6 +83,11 @@ export const migrations = [
   {
     up: migration_20261230_015817_celebraciones.up,
     down: migration_20261230_015817_celebraciones.down,
-    name: '20261230_015817_celebraciones'
+    name: '20261230_015817_celebraciones',
+  },
+  {
+    up: migration_20261230_024210_dispensa_precepto.up,
+    down: migration_20261230_024210_dispensa_precepto.down,
+    name: '20261230_024210_dispensa_precepto'
   },
 ];

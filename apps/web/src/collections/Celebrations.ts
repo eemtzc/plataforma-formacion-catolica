@@ -40,6 +40,7 @@ export const Celebrations: CollectionConfig = {
       ],
     },
     { name: 'precept', label: 'Misa de precepto', type: 'checkbox', defaultValue: false, admin: { description: 'Márcala solo si ese día es de precepto en la Diócesis de El Paso. Los domingos se marcan solos.' } },
+    { name: 'preceptDispensed', label: 'No es de precepto si cae en sábado o lunes', type: 'checkbox', defaultValue: false, admin: { description: 'Aplica a Santa María Madre de Dios (1 de enero), la Asunción (15 de agosto) y Todos los Santos (1 de noviembre), según la USCCB. Solo tiene efecto si «Misa de precepto» está marcada.' } },
     { name: 'description', label: 'De qué trata (breve)', type: 'textarea', admin: { description: 'Dos o tres frases claras. Escríbelas desde una fuente que puedas citar.' } },
     { name: 'source', label: 'Fuente', type: 'text', required: true, admin: { description: 'De dónde sale la información (calendario de la USCCB, libro, sitio). Obligatoria.' } },
     { name: 'published', label: 'Publicada', type: 'checkbox', defaultValue: false, index: true, admin: { position: 'sidebar' } },

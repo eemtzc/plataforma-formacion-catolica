@@ -474,6 +474,10 @@ export interface Celebration {
    */
   precept?: boolean | null;
   /**
+   * Aplica a Santa María Madre de Dios (1 de enero), la Asunción (15 de agosto) y Todos los Santos (1 de noviembre), según la USCCB. Solo tiene efecto si «Misa de precepto» está marcada.
+   */
+  preceptDispensed?: boolean | null;
+  /**
    * Dos o tres frases claras. Escríbelas desde una fuente que puedas citar.
    */
   description?: string | null;
@@ -752,6 +756,7 @@ export interface CelebrationsSelect<T extends boolean = true> {
   day?: T;
   year?: T;
   precept?: T;
+  preceptDispensed?: T;
   description?: T;
   source?: T;
   published?: T;
