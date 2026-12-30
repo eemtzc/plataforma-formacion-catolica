@@ -6,7 +6,7 @@ const VERSION = 'v6'
 const PAGES = `ho-pages-${VERSION}`
 const ASSETS = `ho-assets-${VERSION}`
 const SHELL = ['/', '/offline', '/oraciones']
-const CACHEABLE_PAGE = /^\/($|oraciones|formacion|parroquias)/
+const CACHEABLE_PAGE = /^\/($|oraciones|formacion|parroquias|glosario)/
 
 /* Respuesta guardada, sin encabezados que provocarían una nueva petición a la red (Critical-CH de Payload)
  * ni los de compresión (el cuerpo ya viene descomprimido). */

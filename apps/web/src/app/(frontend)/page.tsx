@@ -93,7 +93,7 @@ export default async function HomePage({ searchParams }: Props) {
         <section id="parroquias" aria-labelledby="parroquias-titulo" className="paper-grain bg-ivory py-14">
           <div className="mx-auto max-w-6xl px-4">
             <p className="eyebrow text-gold-text">Diócesis de El Paso</p>
-            <h2 id="parroquias-titulo" className="font-display text-5xl font-bold text-marian md:text-6xl">
+            <h2 id="parroquias-titulo" className="font-display text-5xl font-bold text-accent md:text-6xl">
               Encuentra tu parroquia
             </h2>
             <p className="mt-3 max-w-2xl text-lg text-charcoal/85">Busca por lo que necesitas, por el día y por el idioma, o escribe el nombre de tu parroquia, iglesia o misión.</p>

@@ -10,6 +10,7 @@ import { canSeeDrafts, getArticleBySlug } from '@/lib/articles'
 import { FacetPattern } from '@/components/site/FacetPattern'
 import { SiteFooter } from '@/components/site/Footer'
 import { SiteHeader } from '@/components/site/Header'
+import { ReadingControls } from '@/components/site/ReadingControls'
 
 export const dynamic = 'force-dynamic'
 
@@ -37,14 +38,14 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       {!verified && (
-        <p className="bg-gold-bright px-4 py-1.5 text-center text-sm font-semibold text-ink">
+        <p data-chrome className="bg-gold-bright px-4 py-1.5 text-center text-sm font-semibold text-ink">
           Vista previa: este artículo está en «{STATUS_LABELS[a.status]}». El público no lo vería hasta que sea revisado y publicado.
         </p>
       )}
       <SiteHeader />
       <main>
         {/* Cabecera */}
-        <section className="relative isolate overflow-hidden bg-marian text-ivory">
+        <section data-chrome className="relative isolate overflow-hidden bg-marian text-ivory">
           <FacetPattern className="absolute inset-0 -z-10 h-full w-full opacity-40" />
           <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
             <nav aria-label="Ruta" className="text-sm text-ivory/80">
@@ -63,9 +64,11 @@ export default async function ArticlePage({ params }: Props) {
 
         {/* Lectura */}
         <section className="bg-ivory py-12">
-          <div className="mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <article>
-              {a.summary && <p className="font-display text-2xl font-medium leading-snug text-marian md:text-3xl">{a.summary}</p>}
+          <div className="reading-grid mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+            <article className="reading-article">
+              <ReadingControls />
+              <h1 className="reading-title font-display text-5xl font-bold leading-tight">{a.title}</h1>
+              {a.summary && <p className="font-display text-2xl font-medium leading-snug text-accent md:text-3xl">{a.summary}</p>}
 
               {a.image?.url && (
                 <figure className="my-8">
@@ -79,14 +82,14 @@ export default async function ArticlePage({ params }: Props) {
               )}
 
               {hasBody ? (
-                <div className="mt-8 max-w-[68ch] space-y-5 text-lg leading-8 [&_a]:text-marian [&_a]:underline [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-4xl [&_h2]:font-bold [&_h2]:text-marian [&_h3]:mt-8 [&_h3]:font-display [&_h3]:text-3xl [&_h3]:font-bold [&_h3]:text-marian [&_li]:ml-6 [&_ol]:list-decimal [&_ul]:list-disc [&_blockquote]:border-l-4 [&_blockquote]:border-gold [&_blockquote]:pl-4 [&_blockquote]:italic">
+                <div className="reading-body mt-8 max-w-[68ch] space-y-5 text-lg leading-8 [&_a]:text-accent [&_a]:underline [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-4xl [&_h2]:font-bold [&_h2]:text-accent [&_h3]:mt-8 [&_h3]:font-display [&_h3]:text-3xl [&_h3]:font-bold [&_h3]:text-accent [&_li]:ml-6 [&_ol]:list-decimal [&_ul]:list-disc [&_blockquote]:border-l-4 [&_blockquote]:border-gold [&_blockquote]:pl-4 [&_blockquote]:italic">
                   <ReactMarkdown>{a.body ?? ''}</ReactMarkdown>
                 </div>
               ) : (
                 <p className="mt-8 rounded border-2 border-dashed border-gold-text px-4 py-3 text-sm" role="note">Este artículo todavía no tiene contenido.</p>
               )}
 
-              <p className="mt-12 max-w-[68ch] border-t border-marian/20 pt-4 text-sm text-charcoal/80">
+              <p className="mt-12 max-w-[68ch] border-t border-accent/20 pt-4 text-sm text-charcoal/80">
                 Este artículo es material de formación y no sustituye el Magisterio ni la guía de un sacerdote.{' '}
                 {a.aiAssisted ? 'Se redactó con ayuda de inteligencia artificial.' : 'Redactado sin ayuda de inteligencia artificial.'}{' '}
                 {verified ? '' : 'Revisión doctrinal: pendiente.'}
@@ -94,9 +97,9 @@ export default async function ArticlePage({ params }: Props) {
             </article>
 
             {/* Referencias */}
-            <aside aria-labelledby="refs-titulo" className="self-start lg:sticky lg:top-6">
+            <aside aria-labelledby="refs-titulo" data-reading-hide className="self-start lg:sticky lg:top-6">
               <div className="card-leaded">
-                <h2 id="refs-titulo" className="px-5 pt-4 font-display text-3xl font-bold text-marian">Referencias</h2>
+                <h2 id="refs-titulo" className="px-5 pt-4 font-display text-3xl font-bold text-accent">Referencias</h2>
                 <div className="space-y-5 px-5 pb-5 pt-2">
                   <div>
                     <h3 className="eyebrow text-gold-text">Escritura</h3>
@@ -123,7 +126,7 @@ export default async function ArticlePage({ params }: Props) {
                           <li key={r.id ?? i}>
                             {r.to && r.to !== r.from ? `Números ${r.from} al ${r.to}` : `Número ${r.from}`}
                             {r.officialUrl && (
-                              <a href={r.officialUrl} target="_blank" rel="noopener noreferrer" className="mt-0.5 block text-sm font-semibold text-marian underline">
+                              <a href={r.officialUrl} target="_blank" rel="noopener noreferrer" className="mt-0.5 block text-sm font-semibold text-accent underline">
                                 Ver texto oficial <span aria-hidden="true">↗</span>
                                 <span className="sr-only"> (se abre en otra pestaña)</span>
                               </a>

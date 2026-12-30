@@ -64,7 +64,7 @@ export default async function ChurchPage({ params }: Props) {
         <section className="bg-ivory py-12">
           <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
             <aside aria-labelledby="datos" className="self-start card-leaded">
-              <h2 id="datos" className="px-5 pt-4 font-display text-3xl font-bold text-marian">Datos</h2>
+              <h2 id="datos" className="px-5 pt-4 font-display text-3xl font-bold text-accent">Datos</h2>
               <dl className="space-y-4 px-5 pb-5 pt-2">
                 <div>
                   <dt className="eyebrow text-gold-text">Dirección</dt>
@@ -72,7 +72,7 @@ export default async function ChurchPage({ params }: Props) {
                 </div>
                 <div>
                   <dt className="eyebrow text-gold-text">Teléfono</dt>
-                  <dd>{tel && c.phone ? <a href={tel} className="font-semibold text-marian underline">{c.phone}</a> : <span className="text-charcoal/70">No disponible</span>}</dd>
+                  <dd>{tel && c.phone ? <a href={tel} className="font-semibold text-accent underline">{c.phone}</a> : <span className="text-charcoal/70">No disponible</span>}</dd>
                 </div>
                 {c.pastor && (
                   <div>
@@ -83,7 +83,7 @@ export default async function ChurchPage({ params }: Props) {
                 {c.website && (
                   <div>
                     <dt className="eyebrow text-gold-text">Sitio web</dt>
-                    <dd><a href={c.website} target="_blank" rel="noopener noreferrer" className="font-semibold text-marian underline">Visitar sitio<span className="sr-only"> (se abre en otra pestaña)</span></a></dd>
+                    <dd><a href={c.website} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline">Visitar sitio<span className="sr-only"> (se abre en otra pestaña)</span></a></dd>
                   </div>
                 )}
                 {dir ? (
@@ -95,16 +95,16 @@ export default async function ChurchPage({ params }: Props) {
             </aside>
 
             <article aria-labelledby="horarios">
-              <h2 id="horarios" className="font-display text-4xl font-bold text-marian">Horarios</h2>
+              <h2 id="horarios" className="font-display text-4xl font-bold text-accent">Horarios</h2>
               {sections.length > 0 ? (
                 <div className="mt-6 space-y-8">
                   {sections.map((sec) => (
                     <section key={sec.kind} aria-labelledby={`h-${sec.kind}`}>
-                      <h3 id={`h-${sec.kind}`} className="font-display text-3xl font-bold text-marian">{SECTION_TITLE[sec.kind]}</h3>
-                      <ul className="mt-3 divide-y divide-marian/15 border-y border-marian/15">
+                      <h3 id={`h-${sec.kind}`} className="font-display text-3xl font-bold text-accent">{SECTION_TITLE[sec.kind]}</h3>
+                      <ul className="mt-3 divide-y divide-accent/15 border-y border-accent/15">
                         {sec.groups.map((g, i) => (
                           <li key={i} className="grid gap-1 py-3 sm:grid-cols-[13rem_1fr]">
-                            <p className="font-semibold text-marian first-letter:uppercase">{g.days || 'Aviso'}</p>
+                            <p className="font-semibold text-accent first-letter:uppercase">{g.days || 'Aviso'}</p>
                             <div>
                               {g.times.length > 0 && (
                                 <ul className="flex flex-wrap gap-x-5 gap-y-1">
@@ -134,8 +134,8 @@ export default async function ChurchPage({ params }: Props) {
                 <p className="mt-5 text-charcoal/80">Esta iglesia todavía no tiene horarios cargados. Llama a la parroquia para confirmarlos.</p>
               )}
               {sections.length > 0 && lines.length > 0 && (
-                <details className="mt-8 max-w-[68ch] border border-marian/25 bg-white">
-                  <summary className="cursor-pointer px-4 py-3 font-semibold text-marian">Ver el texto original de la diócesis</summary>
+                <details className="mt-8 max-w-[68ch] border border-accent/25 bg-white">
+                  <summary className="cursor-pointer px-4 py-3 font-semibold text-accent">Ver el texto original de la diócesis</summary>
                   <ul className="space-y-1 px-4 pb-4 text-sm text-charcoal/85">{lines.map((l, i) => <li key={i}>{l}</li>)}</ul>
                 </details>
               )}

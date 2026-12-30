@@ -41,7 +41,7 @@ export default async function OracionesPage() {
                       </div>
                     )}
                     <div className="p-6">
-                    <h2 className="font-display text-3xl font-bold leading-tight text-marian">
+                    <h2 className="font-display text-3xl font-bold leading-tight text-accent">
                       <Link href={`/oraciones/${p.slug}`} className="underline-offset-4 hover:underline">{p.title}</Link>
                     </h2>
                     {drafts && !p.published && <p className="mt-3"><span className="rounded bg-gold-bright px-2 py-0.5 text-xs font-semibold text-ink">Sin publicar</span></p>}

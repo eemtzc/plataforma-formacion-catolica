@@ -1,18 +1,20 @@
 import Link from 'next/link'
 import { RosetteMark } from './Rosette'
+import { ThemeToggle } from './ThemeToggle'
 
 const links = [
   { href: '/', label: 'Inicio' },
   { href: '/formacion', label: 'Formación' },
   { href: '/#liturgia', label: 'Liturgia' },
   { href: '/oraciones', label: 'Oraciones' },
+  { href: '/glosario', label: 'Glosario' },
   { href: '/parroquias', label: 'Encuentra tu parroquia' },
   { href: '/buscar', label: 'Buscar' },
 ]
 
 export function SiteHeader() {
   return (
-    <header className="relative z-20 border-b-2 border-gold bg-ink text-ivory">
+    <header data-chrome className="relative z-20 border-b-2 border-gold bg-ink text-ivory">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/" className="flex items-center gap-3" aria-label="Hagamos Oración, inicio">
           <RosetteMark />
@@ -26,6 +28,7 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
+          <ThemeToggle />
           <span className="flex items-center gap-2 text-ivory/60" title="Sitio en preparación">
             Caballeros de Colón
             <span className="rounded border border-gold px-2 py-0.5 text-xs font-semibold text-gold-bright">Próximamente</span>
@@ -46,6 +49,9 @@ export function SiteHeader() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <ThemeToggle />
+              </li>
               <li className="flex items-center gap-2 py-1 text-ivory/60">
                 Caballeros de Colón
                 <span className="rounded border border-gold px-2 py-0.5 text-xs font-semibold text-gold-bright">Próximamente</span>

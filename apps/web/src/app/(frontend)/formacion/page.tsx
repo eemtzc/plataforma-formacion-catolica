@@ -35,12 +35,12 @@ export default async function FormacionPage() {
                 {articles.map((a) => (
                   <li key={a.id} className="card-leaded p-6">
                     <p className="eyebrow text-gold-text">{DOCTRINAL_LABELS[a.doctrinalClassification]}</p>
-                    <h2 className="mt-1 font-display text-3xl font-bold leading-tight text-marian">
+                    <h2 className="mt-1 font-display text-3xl font-bold leading-tight text-accent">
                       <Link href={`/formacion/${a.slug}`} className="underline-offset-4 hover:underline">{a.title}</Link>
                     </h2>
                     {a.summary && <p className="mt-3 line-clamp-4 text-base text-charcoal/85">{a.summary}</p>}
                     <p className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-                      {a.formationLevel && <span className="rounded border border-marian px-2 py-0.5 text-marian">Nivel {FORMATION_LABELS[a.formationLevel].toLowerCase()}</span>}
+                      {a.formationLevel && <span className="rounded border border-accent px-2 py-0.5 text-accent">Nivel {FORMATION_LABELS[a.formationLevel].toLowerCase()}</span>}
                       {drafts && a.status !== 'PUBLISHED' && <span className="rounded bg-gold-bright px-2 py-0.5 text-ink">{STATUS_LABELS[a.status]}</span>}
                     </p>
                   </li>

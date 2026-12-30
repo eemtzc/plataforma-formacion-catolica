@@ -58,7 +58,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`rounded-full border-2 px-4 py-2 font-semibold transition-colors ${active ? 'border-marian bg-marian text-ivory' : 'border-marian/40 bg-white text-marian hover:border-marian'}`}
+      className={`rounded-full border-2 px-4 py-2 font-semibold transition-colors ${active ? 'border-accent bg-marian text-ivory' : 'border-accent/40 bg-white text-accent hover:border-accent'}`}
     >
       {children}
     </button>
@@ -118,7 +118,7 @@ export function ChurchFinder({ churches, todayDow, total }: { churches: FinderCh
               type="button"
               aria-pressed={kind === k.id}
               onClick={() => setKind(k.id)}
-              className={`border-2 p-4 text-left transition-colors ${kind === k.id ? 'border-gold bg-marian text-ivory' : 'border-marian/30 bg-white text-marian hover:border-marian'}`}
+              className={`border-2 p-4 text-left transition-colors ${kind === k.id ? 'border-gold bg-marian text-ivory' : 'border-accent/30 bg-white text-accent hover:border-accent'}`}
               style={{ clipPath: 'polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%)' }}
             >
               <span className="block font-display text-2xl font-bold">{k.label}</span>
@@ -155,14 +155,14 @@ export function ChurchFinder({ churches, todayDow, total }: { churches: FinderCh
         <label htmlFor="q" className="eyebrow mb-2 block text-gold-text">
           O busca por nombre o ciudad
         </label>
-        <input id="q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nombre de la parroquia, iglesia o misión" className="w-full max-w-xl rounded border-2 border-marian/40 bg-white px-4 py-3 text-marian placeholder:text-charcoal/60" />
+        <input id="q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nombre de la parroquia, iglesia o misión" className="w-full max-w-xl rounded border-2 border-accent/40 bg-white px-4 py-3 text-accent placeholder:text-charcoal/60" />
       </div>
 
       <p className="mt-8 rounded border-2 border-dashed border-gold-text px-4 py-3 text-sm text-charcoal" role="note">
         Los horarios se buscan entre las {churches.filter((c) => c.hasHours).length} iglesias con información ya verificada, de {total} registradas. Las demás aparecen abajo y se suman a la búsqueda conforme se verifica su información.
       </p>
 
-      <h3 className="mt-6 font-display text-2xl font-bold text-marian" aria-live="polite">
+      <h3 className="mt-6 font-display text-2xl font-bold text-accent" aria-live="polite">
         {results.length === 0 ? 'Ninguna coincidencia' : `${results.length} ${results.length === 1 ? 'resultado' : 'resultados'}`}
       </h3>
       {results.length === 0 && when !== 'any' && <p className="mt-2 text-charcoal/85">No hay horarios para ese día con estos filtros. Prueba con «Cualquier día».</p>}
@@ -173,17 +173,17 @@ export function ChurchFinder({ churches, todayDow, total }: { churches: FinderCh
               {c.typeLabel}
               {c.city ? ` · ${c.city}` : ''}
             </p>
-            <h4 className="font-display text-2xl font-bold text-marian">
+            <h4 className="font-display text-2xl font-bold text-accent">
               <Link href={`/parroquias/${c.slug}`} className="underline-offset-4 hover:underline">{c.name}</Link>
             </h4>
             <p className="text-sm text-charcoal/80">{c.address ?? 'Dirección no disponible'}</p>
             {c.tel && c.phone && (
-              <p className="text-sm"><a href={c.tel} className="font-semibold text-marian underline">{c.phone}</a></p>
+              <p className="text-sm"><a href={c.tel} className="font-semibold text-accent underline">{c.phone}</a></p>
             )}
             <ul className="mt-3 space-y-2">
               {c.groups.map((g, i) => (
                 <li key={i}>
-                  <p className="font-semibold text-marian first-letter:uppercase">{g.days || 'Aviso'}</p>
+                  <p className="font-semibold text-accent first-letter:uppercase">{g.days || 'Aviso'}</p>
                   <ul className="flex flex-wrap gap-x-4 gap-y-1">
                     {g.times.map((t, j) => (
                       <li key={j}>
@@ -197,12 +197,12 @@ export function ChurchFinder({ churches, todayDow, total }: { churches: FinderCh
                   {g.note && <p className="text-sm text-charcoal/80">{g.note}</p>}
                 </li>
               ))}
-              {c.more > 0 && <li className="text-sm font-semibold text-marian">y {c.more} {c.more === 1 ? 'horario más' : 'horarios más'}</li>}
+              {c.more > 0 && <li className="text-sm font-semibold text-accent">y {c.more} {c.more === 1 ? 'horario más' : 'horarios más'}</li>}
             </ul>
             <div className="mt-auto flex flex-wrap gap-2 pt-3">
               <Link href={`/parroquias/${c.slug}`} className="rounded bg-marian px-4 py-2 text-sm font-bold text-ivory hover:bg-ink">Ver todos los horarios</Link>
               {c.directions && (
-                <a href={c.directions} target="_blank" rel="noopener noreferrer" className="rounded border-2 border-marian px-4 py-2 text-sm font-semibold text-marian hover:bg-marian hover:text-ivory">
+                <a href={c.directions} target="_blank" rel="noopener noreferrer" className="rounded border-2 border-accent px-4 py-2 text-sm font-semibold text-accent hover:bg-marian hover:text-ivory">
                   Cómo llegar<span className="sr-only"> (se abre en otra pestaña)</span>
                 </a>
               )}
@@ -212,22 +212,22 @@ export function ChurchFinder({ churches, todayDow, total }: { churches: FinderCh
       </ul>
 
       {pending.length > 0 && (
-        <details className="mt-10 border-t-2 border-marian/20 pt-6" open={Boolean(q.trim())}>
-          <summary className="cursor-pointer font-display text-2xl font-bold text-marian">
+        <details className="mt-10 border-t-2 border-accent/20 pt-6" open={Boolean(q.trim())}>
+          <summary className="cursor-pointer font-display text-2xl font-bold text-accent">
             Iglesias con horarios por verificar ({pending.length})
           </summary>
           <p className="mt-2 max-w-2xl text-charcoal/85">Todavía no tenemos sus horarios confirmados. Llama a la oficina o consulta su ficha.</p>
           <ul className="mt-4 grid gap-x-8 gap-y-3 md:grid-cols-2 lg:grid-cols-3">
             {pending.map((c) => (
-              <li key={c.id} className="border-b border-marian/15 pb-3">
+              <li key={c.id} className="border-b border-accent/15 pb-3">
                 <p className="text-sm text-gold-text">{c.typeLabel}{c.city ? `, ${c.city}` : ''}</p>
-                <p className="font-display text-xl font-bold leading-tight text-marian">
+                <p className="font-display text-xl font-bold leading-tight text-accent">
                   <Link href={`/parroquias/${c.slug}`} className="underline-offset-4 hover:underline">{c.name}</Link>
                 </p>
                 <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                  {c.tel && c.phone && <a href={c.tel} className="font-semibold text-marian underline">{c.phone}</a>}
+                  {c.tel && c.phone && <a href={c.tel} className="font-semibold text-accent underline">{c.phone}</a>}
                   {c.directions && (
-                    <a href={c.directions} target="_blank" rel="noopener noreferrer" className="font-semibold text-marian underline">
+                    <a href={c.directions} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline">
                       Cómo llegar<span className="sr-only"> (se abre en otra pestaña)</span>
                     </a>
                   )}

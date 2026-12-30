@@ -32,7 +32,7 @@ export default async function BuscarPage({ searchParams }: { searchParams: Promi
         <section className="paper-grain bg-ivory py-12">
           <div className="mx-auto max-w-3xl px-4" aria-live="polite">
             {!q ? (
-              <p className="text-lg">Escribe una palabra para buscar en formación, oraciones e iglesias. No importan los acentos ni las mayúsculas.</p>
+              <p className="text-lg">Escribe una palabra para buscar en formación, oraciones, glosario e iglesias. No importan los acentos ni las mayúsculas.</p>
             ) : hits.length === 0 ? (
               <p className="text-lg">No encontramos resultados para «{q}». Prueba con otra palabra o con menos palabras.</p>
             ) : (

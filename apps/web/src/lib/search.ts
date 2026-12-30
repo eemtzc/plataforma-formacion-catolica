@@ -1,15 +1,15 @@
 import type { Payload } from 'payload'
 
 /**
- * Búsqueda global del sitio: artículos, oraciones e iglesias.
+ * Búsqueda global del sitio: artículos, oraciones, glosario e iglesias.
  * Sin acentos ni mayúsculas ("oracion" encuentra "Oración"), todas las palabras deben aparecer,
  * y el título pesa más que el resumen y el resumen más que el cuerpo.
  */
-export type SearchKind = 'article' | 'prayer' | 'church'
+export type SearchKind = 'article' | 'prayer' | 'church' | 'term'
 export type SearchHit = { kind: SearchKind; title: string; url: string; snippet: string; score: number }
 export type Doc = { kind: SearchKind; title: string; url: string; summary?: string; body?: string; extra?: string }
 
-export const KIND_LABEL: Record<SearchKind, string> = { article: 'Formación', prayer: 'Oración', church: 'Iglesia' }
+export const KIND_LABEL: Record<SearchKind, string> = { article: 'Formación', prayer: 'Oración', church: 'Iglesia', term: 'Glosario' }
 
 /** Minúsculas, sin acentos ni signos. */
 export function normalize(s: string): string {
@@ -91,6 +91,16 @@ export async function loadDocs(payload: Payload, drafts: boolean): Promise<Doc[]
     overrideAccess: true,
   })
   for (const p of prayers.docs) docs.push({ kind: 'prayer', title: p.title, url: `/oraciones/${p.slug}`, body: p.body ?? '' })
+
+  const terms = await payload.find({
+    collection: 'glossary',
+    where: drafts ? {} : { published: { equals: true } },
+    depth: 0,
+    limit: 1000,
+    pagination: false,
+    overrideAccess: true,
+  })
+  for (const t of terms.docs) docs.push({ kind: 'term', title: t.term, url: `/glosario#${t.slug}`, body: t.definition ?? '' })
 
   const churches = await payload.find({
     collection: 'churches',

@@ -6,6 +6,7 @@
 /* Paleta aprobada (D7). El dorado antiguo NO se usa como texto sobre marfil (contraste 2.45). */
 @theme {
   --color-marian: #142d4e;
+  --color-accent: #142d4e; /* azul mariano como texto y filete sobre superficies claras; en modo oscuro se aclara */
   --color-ink: #0b1a2f;
   --color-gold: #b89b5e;
   --color-gold-bright: #d4b15a;
@@ -121,4 +122,111 @@ summary:active {
 
 summary::-webkit-details-marker {
   display: none;
+}
+
+/* ---------- Modo oscuro ----------
+ * Las franjas oscuras (azul mariano, tinta) no cambian. Cambian las superficies claras y el texto sobre ellas. */
+:root {
+  --surface: var(--color-ivory);
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #0e1827;
+  --color-charcoal: #e7e2d4;
+  --color-accent: #a9c4ea;
+  --color-gold-text: #d4b15a;
+  --color-paper: #16243a;
+}
+body {
+  background: var(--surface);
+}
+html[data-theme='dark'] .bg-ivory {
+  background-color: var(--surface);
+}
+html[data-theme='dark'] .bg-white {
+  background-color: var(--color-paper);
+}
+html[data-theme='dark'] .paper-grain {
+  background-image: none;
+}
+
+/* ---------- Modo lectura ---------- */
+.reading-title,
+.print-only {
+  display: none;
+}
+html[data-reading='on'] [data-chrome],
+html[data-reading='on'] [data-reading-hide] {
+  display: none;
+}
+html[data-reading='on'] .reading-title {
+  display: block;
+  margin-bottom: 1.25rem;
+}
+html[data-reading='on'] .reading-grid {
+  display: block;
+  max-width: 46rem;
+}
+html[data-reading='on'] .reading-body {
+  max-width: 62ch;
+  font-size: 1.375rem;
+  line-height: 2;
+}
+
+/* ---------- Impresión de artículos ---------- */
+@page {
+  margin: 2cm;
+}
+@media print {
+  /* El papel siempre es claro, aunque el sitio esté en modo oscuro. */
+  html {
+    color-scheme: light !important;
+  }
+  [data-chrome],
+  .no-print {
+    display: none !important;
+  }
+  .reading-title,
+  .print-only {
+    display: block !important;
+    margin-bottom: 1rem;
+  }
+  html,
+  body {
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+  * {
+    background: Canvas !important;
+    color: CanvasText !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+  }
+  .reading-grid {
+    display: block !important;
+  }
+  aside[data-reading-hide] {
+    position: static !important;
+    margin-top: 2rem;
+    break-inside: avoid;
+  }
+  .card-leaded::before {
+    display: none;
+  }
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 10pt;
+    word-break: break-all;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  img {
+    max-height: 12cm;
+    width: auto;
+    break-inside: avoid;
+  }
 }

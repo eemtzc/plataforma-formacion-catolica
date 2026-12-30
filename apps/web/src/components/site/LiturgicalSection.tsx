@@ -70,7 +70,7 @@ export function LiturgicalSection({ today, sunday, celebrations, showHint }: { t
         <div className="paper-grain bg-ivory text-charcoal">
           <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
             <div>
-              <h3 className="font-display text-4xl font-bold leading-tight text-marian">La misa de hoy</h3>
+              <h3 className="font-display text-4xl font-bold leading-tight text-accent">La misa de hoy</h3>
               {precept ? (
                 <p className="mt-4 inline-block rounded bg-marian px-4 py-2 font-bold text-ivory">
                   Misa de precepto{sunday ? ': es domingo' : ''}
@@ -83,7 +83,7 @@ export function LiturgicalSection({ today, sunday, celebrations, showHint }: { t
               {celebrations.map((c) => (
                 <div key={c.id} className="border-l-4 border-gold pl-5">
                   <p className="text-base font-semibold text-gold-text">{commemorateOnly && (c.rank === 'MEMORIAL' || c.rank === 'OPTIONAL_MEMORIAL') ? 'Conmemoración (no se celebra como memoria en este tiempo)' : CELEBRATION_RANK_LABELS[c.rank]}</p>
-                  <p className="font-display text-3xl font-bold leading-tight text-marian md:text-4xl">{c.title}</p>
+                  <p className="font-display text-3xl font-bold leading-tight text-accent md:text-4xl">{c.title}</p>
                   {c.description && <p className="mt-2 max-w-[60ch] text-lg leading-7">{c.description}</p>}
                 </div>
               ))}

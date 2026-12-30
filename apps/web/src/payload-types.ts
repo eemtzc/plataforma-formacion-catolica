@@ -74,6 +74,7 @@ export interface Config {
     churches: Church;
     prayers: Prayer;
     celebrations: Celebration;
+    glossary: Glossary;
     'totp-attempts': TotpAttempt;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -89,6 +90,7 @@ export interface Config {
     churches: ChurchesSelect<false> | ChurchesSelect<true>;
     prayers: PrayersSelect<false> | PrayersSelect<true>;
     celebrations: CelebrationsSelect<false> | CelebrationsSelect<true>;
+    glossary: GlossarySelect<false> | GlossarySelect<true>;
     'totp-attempts': TotpAttemptsSelect<false> | TotpAttemptsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -137,6 +139,7 @@ export interface User {
   id: number;
   role: 'admin' | 'editor' | 'author' | 'reviewer';
   totpSecret?: string | null;
+  hasTotp?: boolean | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -491,6 +494,40 @@ export interface Celebration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "glossary".
+ */
+export interface Glossary {
+  id: number;
+  /**
+   * Por ejemplo: Solemnidad, Misa de precepto, Adoración Eucarística.
+   */
+  term: string;
+  /**
+   * Si está activo, la dirección se genera sola al guardar. Desactívalo para escribirla a mano.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * Es el ancla del enlace, por ejemplo: /glosario#solemnidad. Si la cambias después de publicar, el enlace anterior deja de funcionar.
+   */
+  slug: string;
+  /**
+   * Redactada en lenguaje sencillo, sin jerga. Una línea en blanco separa párrafos.
+   */
+  definition: string;
+  /**
+   * De dónde se tomó o se verificó (Catecismo, Ordenación General del Misal Romano, diccionario, sacerdote asesor). Obligatorio: nada se publica sin fuente.
+   */
+  source: string;
+  sourceUrl?: string | null;
+  /**
+   * Solo los términos publicados los ve el público.
+   */
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "totp-attempts".
  */
 export interface TotpAttempt {
@@ -549,6 +586,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'celebrations';
         value: number | Celebration;
+      } | null)
+    | ({
+        relationTo: 'glossary';
+        value: number | Glossary;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -599,6 +640,7 @@ export interface PayloadMigration {
 export interface UsersSelect<T extends boolean = true> {
   role?: T;
   totpSecret?: T;
+  hasTotp?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -759,6 +801,21 @@ export interface CelebrationsSelect<T extends boolean = true> {
   preceptDispensed?: T;
   description?: T;
   source?: T;
+  published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "glossary_select".
+ */
+export interface GlossarySelect<T extends boolean = true> {
+  term?: T;
+  generateSlug?: T;
+  slug?: T;
+  definition?: T;
+  source?: T;
+  sourceUrl?: T;
   published?: T;
   updatedAt?: T;
   createdAt?: T;

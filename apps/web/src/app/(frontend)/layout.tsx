@@ -16,9 +16,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#0b1a2f' }
 
+/** Antes de pintar: aplica la elección guardada (o la del sistema) para que no parpadee. */
+const THEME_SCRIPT = "try{var t=localStorage.getItem('ho-theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}"
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${display.variable} ${body.variable}`}>
+    <html lang="es" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body suppressHydrationWarning>
         {children}
         <RegisterSW />

@@ -13,6 +13,7 @@ import * as migration_20261216_153913_foto_oracion from './20261216_153913_foto_
 import * as migration_20261216_161949_hora_santa from './20261216_161949_hora_santa';
 import * as migration_20261230_015817_celebraciones from './20261230_015817_celebraciones';
 import * as migration_20261230_024210_dispensa_precepto from './20261230_024210_dispensa_precepto';
+import * as migration_20261230_071129_glosario from './20261230_071129_glosario';
 
 export const migrations = [
   {
@@ -88,6 +89,11 @@ export const migrations = [
   {
     up: migration_20261230_024210_dispensa_precepto.up,
     down: migration_20261230_024210_dispensa_precepto.down,
-    name: '20261230_024210_dispensa_precepto'
+    name: '20261230_024210_dispensa_precepto',
+  },
+  {
+    up: migration_20261230_071129_glosario.up,
+    down: migration_20261230_071129_glosario.down,
+    name: '20261230_071129_glosario'
   },
 ];
