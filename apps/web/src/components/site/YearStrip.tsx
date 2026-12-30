@@ -14,7 +14,7 @@ export function YearStrip({ spans, today }: Props) {
       <div className="relative pt-9">
         <div className="absolute top-0 z-10 -translate-x-1/2" style={{ left: `${pos}%` }}>
           <div className="flex flex-col items-center">
-            <span className="rounded bg-gold-bright px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-ink">Hoy</span>
+            <span className="rounded bg-gold-bright px-2 py-0.5 text-xs font-bold text-ink">Hoy</span>
             <span className="-mt-px h-3 w-3 rotate-45 border-b-2 border-r-2 border-gold-bright bg-gold-bright" aria-hidden="true" />
           </div>
         </div>

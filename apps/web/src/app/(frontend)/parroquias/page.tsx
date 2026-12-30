@@ -24,7 +24,7 @@ export default async function ParroquiasPage({ searchParams }: Props) {
     <>
       <SiteHeader />
       <main>
-        <section className="bg-marian py-12 text-ivory">
+        <section className="facet-edge bg-marian py-12 text-ivory">
           <div className="mx-auto max-w-6xl px-4">
             <p className="eyebrow text-gold-bright">Diócesis de El Paso</p>
             <h1 className="font-display text-6xl font-bold leading-[0.95] md:text-7xl">Encuentra tu parroquia</h1>
@@ -32,7 +32,7 @@ export default async function ParroquiasPage({ searchParams }: Props) {
           </div>
         </section>
 
-        <section className="bg-ivory py-10">
+        <section className="paper-grain bg-ivory py-10">
           <div className="mx-auto max-w-6xl px-4">
             <form method="get" className="grid gap-4 md:grid-cols-[2fr_1fr_1fr_1fr_auto] md:items-end" role="search" aria-label="Buscar iglesias">
               <div>
@@ -77,7 +77,7 @@ export default async function ParroquiasPage({ searchParams }: Props) {
                 const dir = directionsUrl(c)
                 const tel = telHref(c.phone)
                 return (
-                  <li key={c.id} className="flex flex-col border-2 border-marian/25 bg-white p-5" style={{ borderTop: '6px solid #b89b5e' }}>
+                  <li key={c.id} className="flex flex-col card-leaded p-5">
                     <p className="eyebrow text-gold-text">
                       {CHURCH_TYPE_LABELS[c.type]}{c.city ? ` · ${c.city}` : ''}
                     </p>

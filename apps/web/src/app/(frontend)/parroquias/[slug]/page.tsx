@@ -63,7 +63,7 @@ export default async function ChurchPage({ params }: Props) {
 
         <section className="bg-ivory py-12">
           <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
-            <aside aria-labelledby="datos" className="self-start border-2 border-marian bg-white" style={{ borderTop: '6px solid #b89b5e' }}>
+            <aside aria-labelledby="datos" className="self-start card-leaded">
               <h2 id="datos" className="px-5 pt-4 font-display text-3xl font-bold text-marian">Datos</h2>
               <dl className="space-y-4 px-5 pb-5 pt-2">
                 <div>
@@ -112,7 +112,7 @@ export default async function ChurchPage({ params }: Props) {
                                     <li key={j}>
                                       <span className="font-semibold">{t.time}</span>
                                       {t.language && <span className="text-charcoal/80"> · {LANGUAGE_LABELS[t.language]}</span>}
-                                      {t.precept && <span className="ml-2 rounded bg-marian px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-ivory">Precepto</span>}
+                                      {t.precept && <span className="ml-2 rounded bg-marian px-2 py-0.5 text-xs font-semibold text-ivory">Precepto</span>}
                                     </li>
                                   ))}
                                 </ul>

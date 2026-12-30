@@ -168,7 +168,7 @@ export function ChurchFinder({ churches, todayDow, total }: { churches: FinderCh
       {results.length === 0 && when !== 'any' && <p className="mt-2 text-charcoal/85">No hay horarios para ese día con estos filtros. Prueba con «Cualquier día».</p>}
       <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {results.map((c) => (
-          <li key={c.id} className="flex flex-col border-2 border-marian/25 bg-white p-5" style={{ borderTop: '6px solid #b89b5e' }}>
+          <li key={c.id} className="flex flex-col card-leaded p-5">
             <p className="eyebrow text-gold-text">
               {c.typeLabel}
               {c.city ? ` · ${c.city}` : ''}
@@ -189,7 +189,7 @@ export function ChurchFinder({ churches, todayDow, total }: { churches: FinderCh
                       <li key={j}>
                         {t.time || <span className="text-charcoal/70">Hora por confirmar</span>}
                         {t.langLabel && <span className="text-charcoal/80"> · {t.langLabel}</span>}
-                        {t.precept && <span className="ml-2 rounded bg-marian px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-ivory">Precepto</span>}
+                        {t.precept && <span className="ml-2 rounded bg-marian px-2 py-0.5 text-xs font-semibold text-ivory">Precepto</span>}
                       </li>
                     ))}
                   </ul>

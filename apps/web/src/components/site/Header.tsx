@@ -27,7 +27,7 @@ export function SiteHeader() {
           ))}
           <span className="flex items-center gap-2 text-ivory/60" title="Sitio en preparación">
             Caballeros de Colón
-            <span className="rounded border border-gold px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-gold-bright">Próximamente</span>
+            <span className="rounded border border-gold px-2 py-0.5 text-xs font-semibold text-gold-bright">Próximamente</span>
           </span>
         </nav>
 
@@ -47,7 +47,7 @@ export function SiteHeader() {
               ))}
               <li className="flex items-center gap-2 py-1 text-ivory/60">
                 Caballeros de Colón
-                <span className="rounded border border-gold px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-gold-bright">Próximamente</span>
+                <span className="rounded border border-gold px-2 py-0.5 text-xs font-semibold text-gold-bright">Próximamente</span>
               </li>
             </ul>
           </nav>

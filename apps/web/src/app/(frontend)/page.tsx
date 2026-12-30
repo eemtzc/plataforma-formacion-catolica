@@ -89,7 +89,7 @@ export default async function HomePage({ searchParams }: Props) {
 
         <LiturgicalSection today={today} sunday={isSunday(today)} celebrations={celebrations} showHint={await canSeeDrafts(payload)} />
 
-        <section id="parroquias" aria-labelledby="parroquias-titulo" className="bg-ivory py-14">
+        <section id="parroquias" aria-labelledby="parroquias-titulo" className="paper-grain bg-ivory py-14">
           <div className="mx-auto max-w-6xl px-4">
             <p className="eyebrow text-gold-text">Diócesis de El Paso</p>
             <h2 id="parroquias-titulo" className="font-display text-5xl font-bold text-marian md:text-6xl">

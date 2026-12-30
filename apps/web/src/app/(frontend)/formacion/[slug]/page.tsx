@@ -95,7 +95,7 @@ export default async function ArticlePage({ params }: Props) {
 
             {/* Referencias */}
             <aside aria-labelledby="refs-titulo" className="self-start lg:sticky lg:top-6">
-              <div className="border-2 border-marian bg-white" style={{ borderTop: '6px solid #b89b5e' }}>
+              <div className="card-leaded">
                 <h2 id="refs-titulo" className="px-5 pt-4 font-display text-3xl font-bold text-marian">Referencias</h2>
                 <div className="space-y-5 px-5 pb-5 pt-2">
                   <div>

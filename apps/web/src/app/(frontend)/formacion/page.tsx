@@ -18,14 +18,14 @@ export default async function FormacionPage() {
     <>
       <SiteHeader />
       <main>
-        <section className="bg-marian py-14 text-ivory">
+        <section className="facet-edge bg-marian py-14 text-ivory">
           <div className="mx-auto max-w-6xl px-4">
             <p className="eyebrow text-gold-bright">Hagamos Oración</p>
             <h1 className="font-display text-6xl font-bold leading-[0.95] md:text-7xl">Formación</h1>
             <p className="mt-4 max-w-2xl text-lg text-ivory/85">Artículos para conocer y vivir la fe, en lenguaje claro y con sus fuentes.</p>
           </div>
         </section>
-        <section className="bg-ivory py-12">
+        <section className="paper-grain bg-ivory py-12">
           <div className="mx-auto max-w-6xl px-4">
             {drafts && <p className="mb-6 rounded border-2 border-dashed border-gold-text px-4 py-3 text-sm" role="note">Vista de trabajo: aquí aparecen también los artículos que aún no están publicados.</p>}
             {articles.length === 0 ? (
@@ -33,7 +33,7 @@ export default async function FormacionPage() {
             ) : (
               <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {articles.map((a) => (
-                  <li key={a.id} className="border-2 border-marian/25 bg-white p-6" style={{ borderTop: '6px solid #b89b5e' }}>
+                  <li key={a.id} className="card-leaded p-6">
                     <p className="eyebrow text-gold-text">{DOCTRINAL_LABELS[a.doctrinalClassification]}</p>
                     <h2 className="mt-1 font-display text-3xl font-bold leading-tight text-marian">
                       <Link href={`/formacion/${a.slug}`} className="underline-offset-4 hover:underline">{a.title}</Link>
