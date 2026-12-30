@@ -73,6 +73,7 @@ export interface Config {
     banners: Banner;
     churches: Church;
     prayers: Prayer;
+    celebrations: Celebration;
     'totp-attempts': TotpAttempt;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -87,6 +88,7 @@ export interface Config {
     banners: BannersSelect<false> | BannersSelect<true>;
     churches: ChurchesSelect<false> | ChurchesSelect<true>;
     prayers: PrayersSelect<false> | PrayersSelect<true>;
+    celebrations: CelebrationsSelect<false> | CelebrationsSelect<true>;
     'totp-attempts': TotpAttemptsSelect<false> | TotpAttemptsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -449,6 +451,41 @@ export interface Prayer {
   createdAt: string;
 }
 /**
+ * Santos, fiestas y solemnidades que aparecen en la sección del día de la portada. Las fechas movibles (por ejemplo Corpus Christi) se capturan con el año.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "celebrations".
+ */
+export interface Celebration {
+  id: number;
+  /**
+   * Por ejemplo: Santo Tomás Becket, obispo y mártir.
+   */
+  title: string;
+  rank: 'SOLEMNITY' | 'FEAST' | 'MEMORIAL' | 'OPTIONAL_MEMORIAL' | 'OTHER';
+  month: number;
+  day: number;
+  /**
+   * Vacío = se repite cada año. Escríbelo solo para fechas que cambian, como Corpus Christi.
+   */
+  year?: number | null;
+  /**
+   * Márcala solo si ese día es de precepto en la Diócesis de El Paso. Los domingos se marcan solos.
+   */
+  precept?: boolean | null;
+  /**
+   * Dos o tres frases claras. Escríbelas desde una fuente que puedas citar.
+   */
+  description?: string | null;
+  /**
+   * De dónde sale la información (calendario de la USCCB, libro, sitio). Obligatoria.
+   */
+  source: string;
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "totp-attempts".
  */
@@ -504,6 +541,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'prayers';
         value: number | Prayer;
+      } | null)
+    | ({
+        relationTo: 'celebrations';
+        value: number | Celebration;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -696,6 +737,23 @@ export interface PrayersSelect<T extends boolean = true> {
   body?: T;
   source?: T;
   sourceUrl?: T;
+  published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "celebrations_select".
+ */
+export interface CelebrationsSelect<T extends boolean = true> {
+  title?: T;
+  rank?: T;
+  month?: T;
+  day?: T;
+  year?: T;
+  precept?: T;
+  description?: T;
+  source?: T;
   published?: T;
   updatedAt?: T;
   createdAt?: T;

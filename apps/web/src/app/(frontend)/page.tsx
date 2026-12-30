@@ -3,6 +3,8 @@ import React from 'react'
 
 import config from '@/payload.config'
 import { getActiveBanners } from '@/lib/banners'
+import { canSeeDrafts } from '@/lib/articles'
+import { celebrationsOn, isSunday } from '@/lib/celebrations'
 import { todayInElPaso } from '@/lib/liturgia'
 import { Carousel, type Slide } from '@/components/site/Carousel'
 import { CHURCH_TYPE_LABELS, DAYS, LANGUAGE_LABELS } from '@/collections/Churches'
@@ -27,6 +29,7 @@ export default async function HomePage({ searchParams }: Props) {
 
   const payload = await getPayload({ config: await config })
   const banners = await getActiveBanners(payload, today)
+  const celebrations = await celebrationsOn(payload, today)
   const slides: Slide[] = banners.map((b) => ({
     id: b.id,
     title: b.title,
@@ -84,7 +87,7 @@ export default async function HomePage({ searchParams }: Props) {
           </section>
         )}
 
-        <LiturgicalSection today={today} />
+        <LiturgicalSection today={today} sunday={isSunday(today)} celebrations={celebrations} showHint={await canSeeDrafts(payload)} />
 
         <section id="parroquias" aria-labelledby="parroquias-titulo" className="bg-ivory py-14">
           <div className="mx-auto max-w-6xl px-4">

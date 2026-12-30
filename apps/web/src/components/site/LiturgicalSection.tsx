@@ -1,3 +1,5 @@
+import { CELEBRATION_RANK_LABELS } from '@/collections/Celebrations'
+import type { Celebration } from '@/payload-types'
 import { dayInfo, liturgicalYearOf, movableMarks, seasonsOfYear } from '@/lib/liturgia'
 import { FacetPattern } from './FacetPattern'
 import { COLOR_FILL, READINGS_URL, longDate } from './liturgyTheme'
@@ -5,7 +7,7 @@ import { YearRosette } from './YearRosette'
 import { YearStrip } from './YearStrip'
 
 /** Sección del año litúrgico: banda del día + franja del año + rosetón desplegable. `today` = AAAA-MM-DD (El Paso). */
-export function LiturgicalSection({ today }: { today: string }) {
+export function LiturgicalSection({ today, sunday, celebrations, showHint }: { today: string; sunday: boolean; celebrations: Celebration[]; showHint: boolean }) {
   const day = dayInfo(today)
   const ly = liturgicalYearOf(today)
   const spans = seasonsOfYear(ly)
@@ -13,6 +15,7 @@ export function LiturgicalSection({ today }: { today: string }) {
   const fill = COLOR_FILL[day.color ?? 'WHITE']
   const yearLabel = `${ly}–${ly + 1}`
   const cycleLabel = `Ciclo ${day.sundayCycle}`
+  const precept = sunday || celebrations.some((c) => c.precept)
 
   return (
     <section id="liturgia" aria-labelledby="liturgia-titulo" className="bg-marian text-ivory">
@@ -40,6 +43,25 @@ export function LiturgicalSection({ today }: { today: string }) {
           <h3 className="rise font-display text-4xl font-bold leading-tight md:text-5xl" style={{ ['--i' as string]: 2 }}>
             {day.title}
           </h3>
+          {(precept || celebrations.length > 0 || showHint) && (
+            <div className="rise max-w-[56ch] space-y-3 border-l-4 border-gold pl-5" style={{ ['--i' as string]: 3 }}>
+              {precept && (
+                <p className="inline-block rounded bg-gold-bright px-3 py-1 font-bold text-ink">
+                  Hoy es día de precepto{sunday ? ': domingo' : ''}
+                </p>
+              )}
+              {celebrations.map((c) => (
+                <div key={c.id}>
+                  <p className="text-sm font-semibold text-gold-bright">{CELEBRATION_RANK_LABELS[c.rank]}</p>
+                  <p className="font-display text-3xl font-bold leading-tight">{c.title}</p>
+                  {c.description && <p className="mt-1 text-lg leading-7 text-ivory/90">{c.description}</p>}
+                </div>
+              ))}
+              {showHint && celebrations.length === 0 && (
+                <p className="text-sm text-ivory/75">Vista de trabajo: aquí aparecerá el santo o la fiesta de hoy cuando lo agregues en el panel, en «Celebraciones del día».</p>
+              )}
+            </div>
+          )}
           <ul className="rise flex flex-wrap gap-3" style={{ ['--i' as string]: 3 }}>
             <li className="rounded border-2 border-gold px-3 py-1 font-semibold">Ciclo dominical {day.sundayCycle}</li>
             <li className={`rounded border-2 px-3 py-1 font-semibold ${day.ferialApplies ? 'border-gold' : 'border-gold/50 text-ivory/80'}`}>
