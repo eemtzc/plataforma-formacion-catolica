@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { CHURCH_TYPE_LABELS, LANGUAGE_LABELS, SCHEDULE_KINDS, ZONE_LABELS } from '@/collections/Churches'
+import { absolute, pageMeta } from '@/lib/site'
 import { directionsUrl, getChurchBySlug, scheduleLines, telHref } from '@/lib/churches'
 import { groupSchedules, type ScheduleRow } from '@/lib/horarios'
 import { FacetPattern } from '@/components/site/FacetPattern'
@@ -16,7 +17,9 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params
   const c = await getChurchBySlug(await getPayload({ config: await config }), slug)
-  return { title: c ? `${c.name} · Hagamos Oración` : 'Hagamos Oración' }
+  if (!c) return { title: 'Hagamos Oración', robots: { index: false } }
+  const where = c.city ? ` en ${c.city}` : ''
+  return pageMeta(c.name, `${CHURCH_TYPE_LABELS[c.type]}${where}. Datos de contacto y horarios de misas, confesiones y adoración; confirma con la parroquia.`, `/parroquias/${slug}`, { noindex: !c.published })
 }
 
 export default async function ChurchPage({ params }: Props) {
@@ -47,7 +50,23 @@ export default async function ChurchPage({ params }: Props) {
     <>
       {!c.published && <p className="bg-gold-bright px-4 py-1.5 text-center text-sm font-semibold text-ink">Vista previa: esta iglesia no está publicada. El público no la vería.</p>}
       <SiteHeader />
-      <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Church',
+            name: c.name,
+            url: absolute(`/parroquias/${slug}`),
+            ...(c.phone ? { telephone: c.phone } : {}),
+            ...(c.website ? { sameAs: [c.website] } : {}),
+            ...(c.address || c.city || c.postalCode
+              ? { address: { '@type': 'PostalAddress', ...(c.address ? { streetAddress: c.address } : {}), ...(c.city ? { addressLocality: c.city } : {}), ...(c.postalCode ? { postalCode: c.postalCode } : {}) } }
+              : {}),
+          }).replace(/</g, '\\u003c'),
+        }}
+      />
+      <main id="contenido" tabIndex={-1}>
         <section className="relative isolate overflow-hidden bg-marian text-ivory">
           <FacetPattern className="absolute inset-0 -z-10 h-full w-full opacity-40" />
           <div className="mx-auto max-w-6xl px-4 py-12 md:py-14">
@@ -65,7 +84,7 @@ export default async function ChurchPage({ params }: Props) {
           <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
             <aside aria-labelledby="datos" className="self-start card-leaded">
               <h2 id="datos" className="px-5 pt-4 font-display text-3xl font-bold text-accent">Datos</h2>
-              <dl className="space-y-4 px-5 pb-5 pt-2">
+              <dl className="space-y-4 px-5 pb-4 pt-2">
                 <div>
                   <dt className="eyebrow text-gold-text">Dirección</dt>
                   <dd>{c.address ? <>{c.address}<br />{[c.city, `TX ${c.postalCode ?? ''}`.trim()].filter(Boolean).join(', ')}</> : <span className="text-charcoal/70">No disponible</span>}{c.poBox && <><br />Apartado postal: {c.poBox}</>}</dd>
@@ -86,12 +105,14 @@ export default async function ChurchPage({ params }: Props) {
                     <dd><a href={c.website} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline">Visitar sitio<span className="sr-only"> (se abre en otra pestaña)</span></a></dd>
                   </div>
                 )}
+              </dl>
+              <div className="px-5 pb-5">
                 {dir ? (
                   <a href={dir} target="_blank" rel="noopener noreferrer" className="inline-block rounded bg-marian px-5 py-3 font-bold text-ivory hover:bg-ink">Cómo llegar <span aria-hidden="true">↗</span><span className="sr-only"> (se abre en otra pestaña)</span></a>
                 ) : (
                   <p className="text-sm text-charcoal/70">Sin dirección registrada, por eso no hay botón de "Cómo llegar".</p>
                 )}
-              </dl>
+              </div>
             </aside>
 
             <article aria-labelledby="horarios">

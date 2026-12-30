@@ -6,6 +6,7 @@ import ReactMarkdown from 'react-markdown'
 import config from '@/payload.config'
 import { canSeeDrafts } from '@/lib/articles'
 import { getPrayerBySlug } from '@/lib/prayers'
+import { pageMeta, snippet } from '@/lib/site'
 import { FacetPattern } from '@/components/site/FacetPattern'
 import { SiteFooter } from '@/components/site/Footer'
 import { SiteHeader } from '@/components/site/Header'
@@ -18,7 +19,8 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params
   const payload = await getPayload({ config: await config })
   const p = await getPrayerBySlug(payload, slug, await canSeeDrafts(payload))
-  return { title: p ? `${p.title} · Hagamos Oración` : 'Hagamos Oración' }
+  if (!p) return { title: 'Hagamos Oración', robots: { index: false } }
+  return pageMeta(p.title, snippet(p.body) ?? 'Oración católica.', `/oraciones/${slug}`, { noindex: !p.published })
 }
 
 export default async function PrayerPage({ params }: Props) {
@@ -31,7 +33,7 @@ export default async function PrayerPage({ params }: Props) {
     <>
       {!p.published && <p className="bg-gold-bright px-4 py-1.5 text-center text-sm font-semibold text-ink">Vista previa: esta oración no está publicada. El público no la ve.</p>}
       <SiteHeader />
-      <main>
+      <main id="contenido" tabIndex={-1}>
         <section className="relative isolate overflow-hidden bg-marian text-ivory">
           {p.image?.url ? (
             <>
@@ -53,7 +55,7 @@ export default async function PrayerPage({ params }: Props) {
         </section>
         <section className="bg-ivory py-12">
           <div className="mx-auto max-w-6xl px-4">
-            <div className="max-w-[60ch] space-y-5 font-display text-2xl leading-relaxed text-ink md:text-3xl [&_p]:whitespace-pre-line [&_strong]:font-bold">
+            <div className="max-w-[60ch] space-y-5 font-display text-2xl leading-relaxed text-charcoal md:text-3xl [&_p]:whitespace-pre-line [&_strong]:font-bold">
               <ReactMarkdown>{p.body}</ReactMarkdown>
             </div>
             <p className="mt-12 max-w-[68ch] border-t border-accent/20 pt-4 text-sm text-charcoal/80">

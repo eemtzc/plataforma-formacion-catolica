@@ -5,9 +5,10 @@ import { DOCTRINAL_LABELS, FORMATION_LABELS, STATUS_LABELS } from '@/collections
 import { canSeeDrafts, listArticles } from '@/lib/articles'
 import { SiteFooter } from '@/components/site/Footer'
 import { SiteHeader } from '@/components/site/Header'
+import { pageMeta } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Formación · Hagamos Oración' }
+export const metadata = pageMeta('Formación', 'Artículos de formación católica en lenguaje sencillo, con referencias a la Escritura y al Catecismo.', '/formacion')
 
 export default async function FormacionPage() {
   const payload = await getPayload({ config: await config })
@@ -17,7 +18,7 @@ export default async function FormacionPage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="contenido" tabIndex={-1}>
         <section className="facet-edge bg-marian py-14 text-ivory">
           <div className="mx-auto max-w-6xl px-4">
             <p className="eyebrow text-gold-bright">Hagamos Oración</p>

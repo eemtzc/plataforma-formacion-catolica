@@ -4,9 +4,10 @@ import { canSeeDrafts } from '@/lib/articles'
 import { groupByLetter, listTerms } from '@/lib/glossary'
 import { SiteFooter } from '@/components/site/Footer'
 import { SiteHeader } from '@/components/site/Header'
+import { pageMeta } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Glosario · Hagamos Oración' }
+export const metadata = pageMeta('Glosario', 'Las palabras de la fe católica, explicadas sin jerga y con su fuente.', '/glosario')
 
 export default async function GlosarioPage() {
   const payload = await getPayload({ config: await config })
@@ -17,7 +18,7 @@ export default async function GlosarioPage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="contenido" tabIndex={-1}>
         <section data-chrome className="facet-edge bg-marian py-14 text-ivory">
           <div className="mx-auto max-w-6xl px-4">
             <p className="eyebrow text-gold-bright">Hagamos Oración</p>

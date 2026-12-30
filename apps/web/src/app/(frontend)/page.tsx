@@ -16,6 +16,8 @@ import { SiteFooter } from '@/components/site/Footer'
 import { SiteHeader } from '@/components/site/Header'
 import { LiturgicalSection } from '@/components/site/LiturgicalSection'
 
+export const metadata = { alternates: { canonical: '/' } }
+
 // La fecha cambia cada día: nunca se genera una sola vez.
 export const dynamic = 'force-dynamic'
 
@@ -79,7 +81,8 @@ export default async function HomePage({ searchParams }: Props) {
         {preview ? `Vista de prueba para el ${preview}. ` : ''}Contenido de formación; no es documento oficial de la Iglesia.
       </p>
       <SiteHeader />
-      <main>
+      <main id="contenido" tabIndex={-1}>
+        <h1 className="sr-only">Hagamos Oración: formación católica, año litúrgico y horarios de la Diócesis de El Paso</h1>
         {slides.length > 0 && (
           <section className="relative isolate overflow-hidden bg-ink pb-12 pt-8 md:pb-20 md:pt-12">
             <div className="mx-auto max-w-6xl px-4">

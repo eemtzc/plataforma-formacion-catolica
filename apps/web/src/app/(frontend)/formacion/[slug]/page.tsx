@@ -7,6 +7,7 @@ import config from '@/payload.config'
 import { DOCTRINAL_LABELS, FORMATION_LABELS, STATUS_LABELS } from '@/collections/Articles'
 import { BIBLE_BOOK_NAME } from '@/lib/bibleBooks'
 import { canSeeDrafts, getArticleBySlug } from '@/lib/articles'
+import { pageMeta, snippet } from '@/lib/site'
 import { FacetPattern } from '@/components/site/FacetPattern'
 import { SiteFooter } from '@/components/site/Footer'
 import { SiteHeader } from '@/components/site/Header'
@@ -20,7 +21,9 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params
   const payload = await getPayload({ config: await config })
   const a = await getArticleBySlug(payload, slug, await canSeeDrafts(payload))
-  return { title: a ? `${a.title} · Hagamos Oración` : 'Hagamos Oración', description: a?.summary ?? undefined }
+  if (!a) return { title: 'Hagamos Oración', robots: { index: false } }
+  const m = pageMeta(a.title, snippet(a.summary) ?? snippet(a.body) ?? 'Artículo de formación católica.', `/formacion/${slug}`, { noindex: a.status !== 'PUBLISHED' })
+  return { ...m, openGraph: { ...m.openGraph, type: 'article', ...(a.image?.url ? { images: [{ url: a.image.url, alt: a.image.alt }] } : {}) } }
 }
 
 export default async function ArticlePage({ params }: Props) {
@@ -43,7 +46,7 @@ export default async function ArticlePage({ params }: Props) {
         </p>
       )}
       <SiteHeader />
-      <main>
+      <main id="contenido" tabIndex={-1}>
         {/* Cabecera */}
         <section data-chrome className="relative isolate overflow-hidden bg-marian text-ivory">
           <FacetPattern className="absolute inset-0 -z-10 h-full w-full opacity-40" />

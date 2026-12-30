@@ -5,9 +5,10 @@ import { CHURCH_TYPE_LABELS, ZONE_LABELS } from '@/collections/Churches'
 import { directionsUrl, listChurches, listCities, telHref } from '@/lib/churches'
 import { SiteFooter } from '@/components/site/Footer'
 import { SiteHeader } from '@/components/site/Header'
+import { pageMeta } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Encuentra tu parroquia · Hagamos Oración' }
+export const metadata = pageMeta('Encuentra tu parroquia', 'Parroquias, misiones e iglesias de la Diócesis de El Paso: horarios de misas, confesiones, adoración eucarística y hora santa.', '/parroquias')
 
 type Props = { searchParams: Promise<{ q?: string; tipo?: string; zona?: string; ciudad?: string }> }
 
@@ -23,7 +24,7 @@ export default async function ParroquiasPage({ searchParams }: Props) {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="contenido" tabIndex={-1}>
         <section className="facet-edge bg-marian py-12 text-ivory">
           <div className="mx-auto max-w-6xl px-4">
             <p className="eyebrow text-gold-bright">Diócesis de El Paso</p>

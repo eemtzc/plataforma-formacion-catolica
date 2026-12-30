@@ -5,9 +5,10 @@ import { canSeeDrafts } from '@/lib/articles'
 import { KIND_LABEL, searchSite } from '@/lib/search'
 import { SiteFooter } from '@/components/site/Footer'
 import { SiteHeader } from '@/components/site/Header'
+import { pageMeta } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Buscar · Hagamos Oración' }
+export const metadata = pageMeta('Buscar', 'Busca en formación, oraciones, glosario e iglesias.', '/buscar', { noindex: true })
 
 export default async function BuscarPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const q = ((await searchParams).q ?? '').trim().slice(0, 100)
@@ -18,7 +19,7 @@ export default async function BuscarPage({ searchParams }: { searchParams: Promi
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="contenido" tabIndex={-1}>
         <section className="facet-edge bg-marian py-14 text-ivory">
           <div className="mx-auto max-w-6xl px-4">
             <h1 className="font-display text-6xl font-bold leading-[0.95] md:text-7xl">Buscar</h1>

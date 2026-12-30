@@ -6,9 +6,10 @@ import { canSeeDrafts } from '@/lib/articles'
 import { listPrayers } from '@/lib/prayers'
 import { SiteFooter } from '@/components/site/Footer'
 import { SiteHeader } from '@/components/site/Header'
+import { pageMeta } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Oraciones · Hagamos Oración' }
+export const metadata = pageMeta('Oraciones', 'Las oraciones de siempre, para rezar en casa, en familia o en la iglesia.', '/oraciones')
 
 export default async function OracionesPage() {
   const payload = await getPayload({ config: await config })
@@ -18,7 +19,7 @@ export default async function OracionesPage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="contenido" tabIndex={-1}>
         <section className="facet-edge bg-marian py-14 text-ivory">
           <div className="mx-auto max-w-6xl px-4">
             <p className="eyebrow text-gold-bright">Hagamos Oración</p>
