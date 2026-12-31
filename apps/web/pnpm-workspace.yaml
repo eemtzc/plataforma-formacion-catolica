@@ -3,3 +3,18 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
   workerd: true
+
+# Parches de seguridad de dependencias transitivas (pnpm audit, 2026-12-30).
+# Cada regla solo afecta el rango vulnerable. Las cuatro ultimas (happy-dom, unzipper, uuid,
+# esbuild) saltan de version mayor; se probaron con tsc, pruebas, build y exceljs/drizzle-kit.
+# Revisar y quitar las reglas cuando Payload/exceljs/eslint-config-next suban sus propias versiones.
+overrides:
+  "ws@>=8.0.0 <8.23.4": "^8.23.4"
+  "js-yaml@>=4.0.0 <4.3.3": "^4.3.3"
+  "dompurify@<3.5.2": "^3.5.2"
+  "minimatch@>=11.0.0 <11.0.31": "^11.0.31"
+  "@isaacs/nonrecursive-glob-match@<1.1.14": "^1.1.14"
+  "happy-dom@>=17.0.0 <21.0.4": "^21.0.4"
+  "unzipper@<0.12.5": "^0.12.5"
+  "uuid@<11.1.1": "^11.1.1"
+  "esbuild@<0.24.3": "^0.25.0"
